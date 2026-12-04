@@ -36,17 +36,16 @@ const getSlug = (r) => {
     .replace(/(^-|-$)+/g, '');
 };
 
-// Helper for release dates
-const getReleaseTimestamp = (r) => {
-  const monthIdx = MONTH_INDEX[r.month?.slice(0, 3)];
-  if (monthIdx === undefined || !r.year) return null;
+const pad2 = (n) => String(n).padStart(2, "0");
 
-  // Handles formats like "Dec 15" or "15"
-  const dayMatch = String(r.date || '').match(/\d+/);
+const getReleaseDateKey = (r) => {
+  const monthIdx = MONTH_INDEX[r.month?.slice(0, 3)];
+  if (monthIdx === undefined || !r.year) return "";
+
+  const dayMatch = String(r.date || "").match(/\d+/);
   const day = dayMatch ? parseInt(dayMatch[0], 10) : 1;
 
-  // Compare at start of day in local time so books releasing today aren't marked "past" early
-  return new Date(Number(r.year), monthIdx, day).setHours(0, 0, 0, 0);
+  return `${Number(r.year)}-${pad2(monthIdx + 1)}-${pad2(day)}`;
 };
 ---
 
@@ -91,7 +90,7 @@ description="Browse and search upcoming English light novel releases across all 
 
         <div class="grid">
           {items.map((r) => (
-            <a href={`/releases/${getSlug(r)}`} class="card" data-release-ts={getReleaseTimestamp(r) ?? ""}>
+            <a href={`/releases/${getSlug(r)}`} class="card" data-release-date={getReleaseDateKey(r) ?? ""}>
               <img
                 class="cover"
                 src={r.cover || '/covers/placeholder.jpg'}
@@ -121,9 +120,9 @@ description="Browse and search upcoming English light novel releases across all 
       const input = document.getElementById("search");
       const noResults = document.getElementById("no-results");
 
-      const todayStart = new Date();
-      todayStart.setHours(0, 0, 0, 0);
-      const todayTs = todayStart.getTime();
+      const pad2 = (n) => String(n).padStart(2, "0");
+      const now = new Date();
+      const todayKey = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
 
       function applyFilters() {
         const q = (input?.value || "").toLowerCase().trim();
@@ -131,12 +130,10 @@ description="Browse and search upcoming English light novel releases across all 
 
         document.querySelectorAll(".card").forEach((card) => {
           const text = (card.textContent || "").toLowerCase();
-          const rawTs = card.getAttribute("data-release-ts");
-          const releaseTs = rawTs !== null && rawTs !== "" ? Number(rawTs) : null;
-          const isValidTs = typeof releaseTs === "number" && !Number.isNaN(releaseTs);
+          const releaseDate = card.getAttribute("data-release-date") || "";
 
           const matchesSearch = !q || text.includes(q);
-          const isHiddenPastRelease = !showReleased && isValidTs && releaseTs < todayTs;
+          const isHiddenPastRelease = !showReleased && releaseDate !== "" && releaseDate < todayKey;
 
           card.style.display = matchesSearch && !isHiddenPastRelease ? "" : "none";
         });
@@ -166,47 +163,9 @@ description="Browse and search upcoming English light novel releases across all 
   const input = document.getElementById("search");
   const showReleasedCheckbox = document.getElementById("show-released");
   const runFilters = () => window.__applyReleaseFilters?.();
-  const noResults = document.getElementById("no-results");
 
   input?.addEventListener("input", runFilters);
   showReleasedCheckbox?.addEventListener("change", runFilters);
-
-  const todayStart = new Date();
-  todayStart.setHours(0, 0, 0, 0);
-  const todayTs = todayStart.getTime();
-
-  function applyFilters() {
-    const q = (input?.value || "").toLowerCase().trim();
-    const showReleased = Boolean(showReleasedCheckbox?.checked);
-
-    document.querySelectorAll(".card").forEach((card) => {
-      const text = (card.textContent || "").toLowerCase();
-      const rawTs = card.getAttribute("data-release-ts");
-      const releaseTs = rawTs !== null && rawTs !== "" ? Number(rawTs) : null;
-      const isValidTs = typeof releaseTs === "number" && !Number.isNaN(releaseTs);
-
-      const matchesSearch = !q || text.includes(q);
-      const isHiddenPastRelease = !showReleased && isValidTs && releaseTs < todayTs;
-
-      card.style.display = matchesSearch && !isHiddenPastRelease ? "" : "none";
-    });
-
-    document.querySelectorAll(".month-block").forEach((block) => {
-      const visibleCard = block.querySelector(".card:not([style*='display: none'])");
-      block.style.display = visibleCard ? "" : "none";
-    });
-
-    const anyVisibleCard = document.querySelector(".card:not([style*='display: none'])");
-    if (noResults) {
-      noResults.style.display = anyVisibleCard ? "none" : "block";
-    }
-  }
-
-  // Run immediately on load so past releases start hidden
-  applyFilters();
-
-  input?.addEventListener("input", applyFilters);
-  showReleasedCheckbox?.addEventListener("change", applyFilters);
 </script>
 </Layout>
 
