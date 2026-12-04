@@ -1,0 +1,291 @@
+---
+// src/pages/favorites.astro
+import Layout from '../layouts/Layout.astro';
+import releases from '../../data/releases.json';
+import { FAVORITES_KEY, getSeriesKey } from '../utils/favorites.js';
+
+const MONTH_INDEX: Record<string, number> = {
+  Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5,
+  Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11,
+};
+
+const pad2 = (n: number) => String(n).padStart(2, '0');
+
+const getReleaseDateKey = (r: any) => {
+  const monthIdx = MONTH_INDEX[r.month?.slice(0, 3) || ''];
+  if (monthIdx === undefined || !r.year) return '';
+  const dayMatch = String(r.date || '').match(/\d+/);
+  const day = dayMatch ? parseInt(dayMatch[0], 10) : 1;
+  return `${Number(r.year)}-${pad2(monthIdx + 1)}-${pad2(day)}`;
+};
+
+const getSlug = (r: any) =>
+  `${r.title}-vol-${r.volume}`
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)+/g, '');
+
+// Group releases by month label (matching index.astro structure)
+const groupedByMonth = releases.reduce((acc: Record<string, any[]>, item: any) => {
+  const key = `${item.month} ${item.year}`;
+  if (!acc[key]) acc[key] = [];
+  acc[key].push(item);
+  return acc;
+}, {});
+
+const monthEntries = Object.entries(groupedByMonth);
+---
+
+<Layout title="Favorite Series" description="Upcoming light novel releases for your bookmarked series.">
+  <div slot="header-tools" class="header-inner">
+    <label class="filter-toggle" for="fav-show-released">
+      <input type="checkbox" id="fav-show-released" />
+      <span>Show released</span>
+    </label>
+
+    <div class="search-wrapper">
+      <input
+        id="fav-search"
+        type="search"
+        placeholder="Search titles, volumes, publishers…"
+        class="search-bar"
+      />
+    </div>
+  </div>
+
+  <div class="container">
+    <script is:inline>
+      document.currentScript.parentElement.setAttribute("data-filtering", "true");
+    </script>
+
+    <div class="favorites-toolbar">
+      <div>
+        <h1>Favorite Series</h1>
+        <p class="subtitle">Upcoming releases for series bookmarked in your browser.</p>
+      </div>
+    </div>
+
+    {monthEntries.map(([monthLabel, items]) => (
+      <section class="month-block">
+        <div class="sticky-sentinel" aria-hidden="true"></div>
+        <h2 class="month-title">{monthLabel}</h2>
+        <div class="grid">
+          {items.map((r: any) => (
+            <a
+              href={`/releases/${getSlug(r)}`}
+              class="card"
+              data-series-key={getSeriesKey(r.title)}
+              data-release-date={getReleaseDateKey(r)}
+            >
+              <img
+                src={r.cover || '/covers/placeholder.jpg'}
+                alt={`${r.title} Vol. ${r.volume} Cover`}
+                class="cover"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="info">
+                <span class="title">{r.title}</span>
+                <div class="meta-row">
+                  <span>Vol. {r.volume}</span>
+                  <span>{r.date}</span>
+                </div>
+                {r.publisher && <span class="meta publisher">{r.publisher}</span>}
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <div id="favorites-empty" class="empty-state" style="display: none;">
+      <p id="empty-message">No bookmarked series yet.</p>
+      <p id="empty-hint" class="empty-hint">
+        Open any release on the <a href="/">schedule</a> and click <strong>Bookmark Series</strong> to start tracking it here.
+      </p>
+    </div>
+  </div>
+
+  <script is:inline define:vars={{ storageKey: FAVORITES_KEY }}>
+    (function () {
+      const container = document.querySelector(".container");
+      const showReleasedCheckbox = document.getElementById("fav-show-released");
+      const searchInput = document.getElementById("fav-search");
+      const emptyState = document.getElementById("favorites-empty");
+      const emptyMessage = document.getElementById("empty-message");
+      const emptyHint = document.getElementById("empty-hint");
+
+      const pad2 = (n) => String(n).padStart(2, "0");
+      const now = new Date();
+      const todayKey = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
+
+      function readFavorites() {
+        try {
+          const raw = localStorage.getItem(storageKey);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function applyFavoriteFilters() {
+        const favorites = new Set(readFavorites());
+        const showReleased = Boolean(showReleasedCheckbox?.checked);
+        const q = (searchInput?.value || "").toLowerCase().trim();
+
+        document.querySelectorAll(".card").forEach((card) => {
+          const key = card.getAttribute("data-series-key") || "";
+          const releaseDate = card.getAttribute("data-release-date") || "";
+
+          const isFavorite = favorites.has(key);
+          const isHiddenPastRelease = !showReleased && releaseDate !== "" && releaseDate < todayKey;
+          const matchesSearch = !q || (card.textContent || "").toLowerCase().includes(q);
+
+          card.style.display = isFavorite && !isHiddenPastRelease && matchesSearch ? "" : "none";
+        });
+
+        document.querySelectorAll(".month-block").forEach((block) => {
+          const hasVisibleCard = Boolean(block.querySelector(".card:not([style*='display: none'])"));
+          block.style.display = hasVisibleCard ? "" : "none";
+        });
+
+        const anyVisibleCard = Boolean(document.querySelector(".card:not([style*='display: none'])"));
+        if (emptyState) {
+          emptyState.style.display = anyVisibleCard ? "none" : "block";
+        }
+
+        if (emptyMessage) {
+          if (favorites.size === 0) {
+            emptyMessage.textContent = "No bookmarked series yet.";
+          } else if (q) {
+            emptyMessage.textContent = "No bookmarked releases match your search.";
+          } else {
+            emptyMessage.textContent = "No upcoming releases for your bookmarked series.";
+          }
+        }
+
+        if (emptyHint) {
+          emptyHint.style.display = favorites.size === 0 ? "" : "none";
+        }
+      }
+
+      window.__applyFavoriteFilters = applyFavoriteFilters;
+      applyFavoriteFilters();
+      container?.removeAttribute("data-filtering");
+    })();
+  </script>
+
+  <script>
+    const checkbox = document.getElementById("fav-show-released");
+    const searchInput = document.getElementById("fav-search");
+
+    checkbox?.addEventListener("change", () => {
+    window.__applyFavoriteFilters?.();
+    });
+
+    searchInput?.addEventListener("input", () => {
+    window.__applyFavoriteFilters?.();
+    });
+
+    window.addEventListener("pageshow", () => {
+    window.__applyFavoriteFilters?.();
+    });
+
+    document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+        window.__applyFavoriteFilters?.();
+    }
+    });
+  </script>
+
+  <script>
+        function initStickyMonthTitles() {
+            const titles = document.querySelectorAll(".month-title");
+            if (!titles.length || typeof IntersectionObserver === "undefined") return;
+
+            const headerHeight =
+            parseInt(
+                getComputedStyle(document.documentElement).getPropertyValue("--sticky-header-height"),
+                10
+            ) || 75;
+
+            const observer = new IntersectionObserver(
+            (entries) => {
+                for (const entry of entries) {
+                const title = entry.target.nextElementSibling;
+                if (title && title.classList.contains("month-title")) {
+                    // Once the sentinel scrolls past the sticky top threshold, the title is stuck
+                    const isStuck = !entry.isIntersecting && entry.boundingClientRect.top < headerHeight;
+                    title.classList.toggle("is-stuck", isStuck);
+                }
+                }
+            },
+            {
+                rootMargin: `-${headerHeight}px 0px 0px 0px`,
+                threshold: 0,
+            }
+            );
+
+            titles.forEach((title) => {
+            const sentinel = title.previousElementSibling;
+            if (sentinel && sentinel.classList.contains("sticky-sentinel")) {
+                observer.observe(sentinel);
+            }
+            });
+        }
+
+        initStickyMonthTitles();
+    </script>
+
+  <footer class="site-footer">
+    <p>
+        Data sourced from the open-source
+        <a href="https://github.com/LNRelease/lnrelease.github.io" target="_blank" rel="noopener noreferrer">LNRelease</a>
+        project. This viewer is unofficial and independent.
+    </p>
+    <p class="privacy-note">
+        No accounts, cookies, or tracking—bookmarks and theme preferences are stored locally in your browser.
+    </p>
+  </footer>
+</Layout>
+
+<style>
+  .container[data-filtering="true"] {
+    visibility: hidden;
+  }
+
+  .favorites-toolbar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .subtitle {
+    margin: 0.25rem 0 0;
+    opacity: 0.8;
+  }
+
+  .toggle-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--border, rgba(128, 128, 128, 0.2));
+  }
+
+  .empty-hint {
+    margin-top: 0.5rem;
+    opacity: 0.8;
+  }
+</style>

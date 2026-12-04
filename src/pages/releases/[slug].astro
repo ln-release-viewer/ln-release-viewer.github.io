@@ -2,6 +2,7 @@
 // src/pages/releases/[slug].astro
 import Layout from '../../layouts/Layout.astro';
 import releases from '../../../data/releases.json';
+import { FAVORITES_KEY, getSeriesKey } from '../../utils/favorites.js';
 
 export async function getStaticPaths() {
   const grouped = releases.reduce((acc, book) => {
@@ -70,6 +71,7 @@ export async function getStaticPaths() {
 }
 
 const { book } = Astro.props;
+const seriesKey = getSeriesKey(book.title);
 
 // Helper to sanitize ISBNs for affiliate searches
 const cleanIsbn = book.isbn ? book.isbn.replace(/[^0-9X]/gi, '') : null;
@@ -124,6 +126,29 @@ const relatedBooks = [...sameSeries, ...shuffledPublisher].slice(0, 6);
         </svg>
         Back
       </a>
+      <button
+        type="button"
+        id="favorite-series-btn"
+        class="favorite-btn"
+        data-series-key={seriesKey}
+        aria-pressed="false"
+      >
+        <svg
+          class="bookmark-icon"
+          xmlns="http://www.w3.org/2000/svg"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+        </svg>
+        <span class="favorite-label">Bookmark Series</span>
+      </button>
     </nav>
     <script>
       const backLink = document.getElementById('back-link');
@@ -223,7 +248,7 @@ const relatedBooks = [...sameSeries, ...shuffledPublisher].slice(0, 6);
     {relatedBooks.length > 0 && (
       <div class="related-section">
         <div class="related-header">
-          <h3>More Like This</h3>
+          <h3>More From This Publisher</h3>
           <div class="carousel-controls">
             <button class="carousel-btn prev-btn" aria-label="Scroll left">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
@@ -306,6 +331,58 @@ const relatedBooks = [...sameSeries, ...shuffledPublisher].slice(0, 6);
       }
     </script>
   </main>
+
+  <script>
+    const favBtn = document.getElementById('favorite-series-btn');
+    const favLabel = favBtn?.querySelector('.favorite-label');
+    const favIcon = favBtn?.querySelector('.bookmark-icon');
+    const storageKey = 'ln_favorite_series';
+
+    function readFavorites() {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function writeFavorites(list) {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(list));
+      } catch {
+        // Ignore storage quota / privacy mode errors
+      }
+    }
+
+    function syncFavoriteButton(isSaved) {
+      if (!favBtn) return;
+      favBtn.setAttribute('aria-pressed', isSaved ? 'true' : 'false');
+      favBtn.classList.toggle('is-bookmarked', isSaved);
+      if (favLabel) {
+        favLabel.textContent = isSaved ? 'Bookmarked' : 'Bookmark Series';
+      }
+      if (favIcon) {
+        favIcon.setAttribute('fill', isSaved ? 'currentColor' : 'none');
+      }
+    }
+
+    if (favBtn) {
+      const key = favBtn.getAttribute('data-series-key') || '';
+      if (key) {
+        syncFavoriteButton(readFavorites().includes(key));
+
+        favBtn.addEventListener('click', () => {
+          const current = readFavorites();
+          const exists = current.includes(key);
+          const next = exists ? current.filter((item) => item !== key) : [...current, key];
+          writeFavorites(next);
+          syncFavoriteButton(!exists);
+        });
+      }
+    }
+  </script>
 </Layout>
 
 <style>
@@ -321,7 +398,15 @@ const relatedBooks = [...sameSeries, ...shuffledPublisher].slice(0, 6);
     color: var(--text); 
     box-sizing: border-box; /* Keeps padding from blowing out the width */
   }
-  
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
   .breadcrumb a { 
     color: #0284C7; 
     text-decoration: none; 
@@ -331,6 +416,45 @@ const relatedBooks = [...sameSeries, ...shuffledPublisher].slice(0, 6);
     color: #38BDF8;
   }
 
+  .favorite-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .favorite-btn:hover,
+  .favorite-btn:focus-visible {
+    border-color: #0284C7;
+    color: #0284C7;
+  }
+
+  .favorite-btn.is-bookmarked {
+    border-color: #0284C7;
+    background: rgba(2, 132, 199, 0.12);
+    color: #0284C7;
+  }
+
+  html.dark .favorite-btn:hover,
+  html.dark .favorite-btn:focus-visible,
+  html.dark .favorite-btn.is-bookmarked {
+    border-color: #38BDF8;
+    color: #38BDF8;
+  }
+
+  html.dark .favorite-btn.is-bookmarked {
+    background: rgba(56, 189, 248, 0.14);
+  }
+    
   .book-grid { 
     display: grid; 
     grid-template-columns: 1fr; 
