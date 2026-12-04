@@ -1,7 +1,7 @@
 # 📚 Light Novel Release Viewer
 
 An Astro-powered website that aggregates and displays upcoming English light novel releases.  
-This project automatically fetches release data weekly from [lnrelease.github.io](https://github.com/LNRelease/lnrelease.github.io), parses it into structured JSON, and renders it in a searchable grid of novels with their corresponding covers.
+This project automatically fetches release data on a scheduled basis (every Monday and the 1st of every month) from [lnrelease.github.io](https://github.com/LNRelease/lnrelease.github.io), parses it into structured JSON, and renders it in a searchable grid of novels with their corresponding covers.
 
 This is a personal, open-source hobby project — built for convenience and discoverability of upcoming light novels.
 
@@ -9,7 +9,7 @@ This is a personal, open-source hobby project — built for convenience and disc
 
 ## ✨ Features
 
-- **Automatic weekly updates** via GitHub Actions  
+- **Automatic scheduled updates** (Weekly & 1st of every month) via GitHub Actions  
 - **Chronological grouping** (Month → Releases)
 - **Search filtering**  
 - **Dark / Light mode toggle** 
@@ -23,7 +23,7 @@ This is a personal, open-source hobby project — built for convenience and disc
 - **Astro** for static site generation
 - **Vanilla JS** for client-side filtering
 - **GitHub Actions** for scheduled data updates
-- **Python** for parsing LNRelease data and fetching covers
+- **Python & Docker** for parsing data, handling Cloudflare-protected targets via FlareSolverr, and fetching covers
 - **CSS variables** for theme support
 
 ---
@@ -33,7 +33,7 @@ This is a personal, open-source hobby project — built for convenience and disc
 Clone the repo:
 
 ```bash
-git clone https://github.com/ln-release-viewer/ln-release-viewer.github.io.git
+git clone [https://github.com/ln-release-viewer/ln-release-viewer.github.io.git](https://github.com/ln-release-viewer/ln-release-viewer.github.io.git)
 cd ln-release-viewer
 ```
 Install dependencies:
@@ -55,15 +55,15 @@ npm run preview
 
 ## 🔄 Automated Data Updates
 
-A GitHub Action runs weekly to:
+A GitHub Action runs on a cron schedule to:
 
     1. Fetch the latest LNRelease data
 
-    2. Parse the README and generate data/releases.json
+    2. Spin up FlareSolverr and run the containerized Python scraper pipeline
 
-    3. Fetch covers
+    3. Parse metadata, generate `data/releases.json`, and fetch covers
 
-    4. Commit changes
+    4. Commit and push changes
 
     5. Trigger a rebuild of the GitHub Pages site
 
@@ -85,21 +85,27 @@ This keeps the site up-to-date.
 │   ├── covers/                     # Auto-fetched cover images
 │   ├── icons/                      # Page icons
 │   ├── favicon.ico                 # Site favicon (ICO)
-│   └── favicon.svg                 # Site favicon (SVG)
+│   ├── favicon.svg                 # Site favicon (SVG)
+│   └── og-banner.svg               # Site banner  (SVG)
 │
 ├── scripts/
 │   ├── scrapers/                   # Individual publisher scrapers
-│   ├── add_isbns.py                # Adds ISBNs to releases for Open Library / Google Books
+│   ├── add_isbns.py                # Adds ISBNs to releases
+│   ├── add_vendors.py              # Adds vendor links to releases
 │   ├── fetch_covers.py             # Fetches cover images from linked publishers and APIs
 │   ├── parse_readme.py             # Parses LNRelease README into structured JSON
-│   └── scrape_covers.py            # Helper for scraper calls
+│   ├── scrape_covers.py            # Helper for scraper calls
+│   └── run_all.sh                  # Bash script to run Python scripts in order
 │
 ├── src/
 │   ├── layouts/
 │   │   └── Layout.astro            # Global layout wrapper
 │   └── pages/
+│       ├── releases/
+|       |   └── [slug].astro        # Landing page for novels
 │       └── index.astro             # Main release viewer page
 │
+├── Dockerfile                      # Container setup for scraper execution
 ├── LICENSE                         # MIT License
 └── package.json                    # Dependencies + scripts
 
