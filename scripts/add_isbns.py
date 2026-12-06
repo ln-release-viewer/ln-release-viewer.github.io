@@ -12,7 +12,8 @@ from scrapers.scrape_amazon_isbns import AmazonProvider
 RELEASES = Path("data/releases.json")
 BOOKS_CSV = Path("lnrelease-src/books.csv")
 OUTPUT = Path("data/releases.json")
-
+DATA_PATH = Path("data/releases.json")
+ISBN_RE = re.compile(r"^(?:97[89])?\d{9}[\dX]$")
 HEADERS = {
     "User-Agent": "LNReleaseViewer/1.0 (https://github.com/ln-release-viewer)"
 }
@@ -27,6 +28,47 @@ FORMAT_PRIORITY = {
     "Audiobook": 3,
 }
 
+def normalize_isbn(raw_isbn: str | None) -> str | None:
+    if not raw_isbn or not isinstance(raw_isbn, str):
+        return None
+    cleaned = re.sub(r"[^0-9X]", "", raw_isbn.upper()).strip()
+    if len(cleaned) in (10, 13) and ISBN_RE.match(cleaned):
+        return cleaned
+    return None
+
+
+def should_skip_isbn_lookup(release: dict) -> tuple[bool, str]:
+    """Return (True, reason) when no ISBN lookup work should be performed."""
+    if release.get("is404"):
+        return True, "marked is404"
+
+    existing = normalize_isbn(release.get("isbn"))
+    if existing:
+        return True, f"already has valid ISBN {existing}"
+
+    title = (release.get("title") or "").strip()
+    if not title:
+        return True, "missing title"
+
+    return False, ""
+
+
+def upsert_vendor(release: dict, name: str, url: str | None) -> None:
+    if not url or not isinstance(url, str) or not url.strip():
+        return
+    clean_url = url.strip()
+    vendors = release.get("vendors")
+    if not isinstance(vendors, list):
+        vendors = []
+        release["vendors"] = vendors
+
+    for v in vendors:
+        if isinstance(v, dict) and str(v.get("name", "")).strip().lower() == name.lower():
+            if not v.get("url"):
+                v["url"] = clean_url
+            return
+
+    vendors.append({"name": name, "url": clean_url})
 
 def normalize_title(s: str) -> str:
     s = s.lower()
@@ -152,7 +194,12 @@ def fetch_isbn_from_google_books(title: str, volume: str, publisher: str = "") -
 
 
 async def main():
-    releases = json.loads(RELEASES.read_text(encoding="utf-8"))
+    if not DATA_PATH.exists():
+        print("releases.json not found.")
+        return
+
+    with DATA_PATH.open("r", encoding="utf-8") as f:
+        releases = json.load(f)
 
     books = []
     if BOOKS_CSV.exists():
@@ -165,7 +212,7 @@ async def main():
                     "title_norm": normalize_title(row[3]),
                     "volume": row[4].strip(),
                     "format": row[5],
-                    "isbn": clean_isbn(row[6]),
+                    "isbn": normalize_isbn(row[6]) or clean_isbn(row[6]),
                 })
 
     updated_count = 0
@@ -175,14 +222,18 @@ async def main():
 
     try:
         for r in releases:
-            if r.get("isbn"):
-                continue  # Keep existing ISBN if present
+            skip, reason = should_skip_isbn_lookup(r)
+            if skip:
+                existing_clean = normalize_isbn(r.get("isbn"))
+                if existing_clean and r.get("isbn") != existing_clean:
+                    r["isbn"] = existing_clean
+                continue
 
             r_title_norm = normalize_title(r["title"])
-            r_volume = str(r["volume"]).strip()
-            fetched_isbn = None  # Reset variable for each iteration
+            r_volume = str(r.get("volume", "")).strip()
+            fetched_isbn = None
 
-            # Step 1: Check books.csv
+            # Step 1: Primary source of truth — books.csv
             matches = [
                 b for b in books
                 if b["title_norm"] == r_title_norm and b["volume"] == r_volume and b["isbn"]
@@ -190,73 +241,69 @@ async def main():
 
             if matches:
                 matches.sort(key=lambda b: FORMAT_PRIORITY.get(b["format"], 99))
-                r["isbn"] = matches[0]["isbn"]
-                updated_count += 1
-                print(f"✔ Matched ISBN from CSV for {r['title']} Vol {r_volume}: {r['isbn']}")
-                continue
+                fetched_isbn = normalize_isbn(matches[0]["isbn"])
+                if fetched_isbn:
+                    r["isbn"] = fetched_isbn
+                    updated_count += 1
+                    print(f"✔ Matched ISBN from CSV for {r['title']} Vol {r_volume}: {r['isbn']}")
+                    continue
 
-            # Step 2: Attempt BookWalker metadata fetch
+            # Step 2: BookWalker fallback (also saves verified BookWalker vendor URL)
             try:
                 bw_res = bw.fetch_isbn(r["title"], r_volume)
                 if bw_res:
-                    fetched_isbn, bw_url = bw_res
+                    bw_isbn, bw_url = bw_res
+                    if bw_url:
+                        upsert_vendor(r, "BookWalker", bw_url)
 
-                    # Ensure vendors list exists and store the BookWalker link
-                    if "vendors" not in r or not isinstance(r["vendors"], list):
-                        r["vendors"] = []
-
-                    # Avoid duplicate entries if BookWalker is already present
-                    if not any(v.get("name", "").lower() == "bookwalker" for v in r["vendors"]):
-                        r["vendors"].append({
-                            "name": "BookWalker",
-                            "url": bw_url
-                        })
-
-                    # Only update ISBN and skip remaining lookup steps if we got an actual ISBN
-                    if fetched_isbn:
-                        r["isbn"] = fetched_isbn
+                    clean_bw_isbn = normalize_isbn(bw_isbn)
+                    if clean_bw_isbn:
+                        r["isbn"] = clean_bw_isbn
                         updated_count += 1
                         print(f"✔ Fetched ISBN & vendor link via BookWalker for {r['title']} Vol {r_volume}: {r['isbn']}")
                         continue
-                    else:
-                        print(f"Found BookWalker series link for {r['title']} Vol {r_volume}, but no specific volume ISBN. Continuing to fallback providers...")
 
+                    print(f"Found BookWalker link for {r['title']} Vol {r_volume}, no ISBN yet. Continuing fallbacks...")
             except Exception as e:
                 print(f"⚠️ BookWalker fetch failed for {r['title']} Vol {r_volume}: {e}")
 
-            # Step 3: Amazon Playwright Scrape Fallback
-            if not fetched_isbn:
-                try:
-                    fetched_isbn = await amazon_provider.fetch_isbn(r["title"], r_volume)
-                    if fetched_isbn:
-                        r["isbn"] = fetched_isbn
-                        updated_count += 1
-                        print(f"✔ Fetched ISBN via Amazon for {r['title']} Vol {r_volume}: {r['isbn']}")
-                except Exception as e:
-                    print(f"⚠️ Amazon fetch failed for {r['title']} Vol {r_volume}: {e}")
+            # Step 3: Amazon Playwright scrape fallback
+            try:
+                amz_isbn = await amazon_provider.fetch_isbn(r["title"], r_volume)
+                fetched_isbn = normalize_isbn(amz_isbn)
+                if fetched_isbn:
+                    r["isbn"] = fetched_isbn
+                    updated_count += 1
+                    print(f"✔ Fetched ISBN via Amazon for {r['title']} Vol {r_volume}: {r['isbn']}")
+                    continue
+            except Exception as e:
+                print(f"⚠️ Amazon fetch failed for {r['title']} Vol {r_volume}: {e}")
 
-            # Step 4: Google Books API Fallback
+            # Step 4: Google Books API fallback
+            gb_isbn = fetch_isbn_from_google_books(r["title"], r_volume, r.get("publisher", ""))
+            fetched_isbn = normalize_isbn(gb_isbn)
+
+            # Step 5: Open Library fallback
             if not fetched_isbn:
-                fetched_isbn = fetch_isbn_from_google_books(r["title"], r_volume, r.get("publisher", ""))
-            
-            # Step 4: Fallback to Open Library Search
-            if not fetched_isbn:
-                fetched_isbn = fetch_isbn_from_open_library(r["title"], r_volume)
+                ol_isbn = fetch_isbn_from_open_library(r["title"], r_volume)
+                fetched_isbn = normalize_isbn(ol_isbn)
 
             if fetched_isbn:
                 r["isbn"] = fetched_isbn
                 updated_count += 1
-                print(f"✔ Fetched ISBN via API for {r['title']} Vol {r_volume}: {fetched_isbn}")
-            else:
+                print(f"✔ Fetched ISBN via API for {r['title']} Vol {r_volume}: {r['isbn']}")
+            elif "isbn" not in r:
                 r["isbn"] = None
 
     finally:
-        # Clean up session when finished
         bw.destroy_session()
         await amazon_provider.close()
 
-    OUTPUT.write_text(json.dumps(releases, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"\nFinished processing ISBNs. {updated_count} ISBNs added/updated.")
+    with DATA_PATH.open("w", encoding="utf-8") as f:
+        json.dump(releases, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+    print(f"✔ ISBN processing complete. Updated {updated_count} releases.")
 
 
 if __name__ == "__main__":

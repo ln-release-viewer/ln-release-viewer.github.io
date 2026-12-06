@@ -12,6 +12,7 @@ import numpy as np
 from playwright.async_api import async_playwright
 from urllib.parse import urlparse, parse_qs, urlencode, urlunparse
 from scrape_covers import CoverScraper
+from scrapers.bookwalker_scraper import BookWalkerScraper
 
 ROOT = Path(__file__).resolve().parents[1]
 TAG = None # 
@@ -20,6 +21,13 @@ COVERS_DIR = ROOT / "public" / "covers"
 COVERS_DIR.mkdir(parents=True, exist_ok=True)
 
 REQUEST_DELAY = 0.4  # polite delay for HTTP APIs
+
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+    ),
+}
 
 STEALTH_JS = """
 // navigator.webdriver
@@ -296,7 +304,8 @@ async def scrape_all_publishers(releases: list[dict]) -> list[tuple[dict, dict |
             data = await scraper.get_cover(
                 url,
                 title=r.get("title"),
-                volume=r.get("volume")
+                volume=r.get("volume"),
+                is_short_story=r.get("is_short_story", False),
             )
 
             results.append((r, data))
@@ -401,6 +410,52 @@ def main():
 
             except Exception as e:
                 print(f"❌ Error processing publisher image for {title} vol {vol}: {e}")
+
+    # BOOKWALKER PASS (exact volume only, no fallback, validated via same image checks)
+    bw = BookWalkerScraper()
+    try:
+        for r in releases:
+            if r.get("cover") or r.get("is404"):
+                continue
+
+            title = r.get("title")
+            vol = r.get("volume")
+            if not title or vol is None:
+                continue
+
+            bw_url = bw.fetch_cover(title, str(vol))
+            if not bw_url:
+                continue
+
+            try:
+                time.sleep(REQUEST_DELAY)
+                resp = requests.get(bw_url, headers=HEADERS, timeout=10)
+                content = resp.content if resp.status_code == 200 else None
+
+                if not content or not is_valid_image(content):
+                    print(f"❌ Invalid BookWalker image for {title} vol {vol}")
+                    continue
+
+                if is_placeholder_url(bw_url) or is_placeholder_image(content):
+                    print(f"❌ Placeholder BookWalker image detected for {title} vol {vol}")
+                    continue
+
+                slug = slugify_short(title, str(vol))
+                cover_path = COVERS_DIR / f"{slug}.jpg"
+                new_hash = compute_hash(content)
+
+                if r.get("coverHash") == new_hash and cover_path.exists():
+                    r["cover"] = f"/covers/{slug}.jpg"
+                    print(f"⏩ Unchanged BookWalker cover for {title} vol {vol}")
+                else:
+                    cover_path.write_bytes(content)
+                    r["cover"] = f"/covers/{slug}.jpg"
+                    r["coverHash"] = new_hash
+                    print(f"✔ Saved BookWalker cover for {title} vol {vol} (hash: {new_hash[:8]})")
+            except Exception as e:
+                print(f"❌ Error downloading BookWalker cover for {title} vol {vol}: {e}")
+    finally:
+        bw.destroy_session()
 
     # SECOND PASS: ISBN APIs (Open Library -> Google Books)
     for r in releases:

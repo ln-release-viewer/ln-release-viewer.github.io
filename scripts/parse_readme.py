@@ -17,6 +17,11 @@ ROW_RE = re.compile(
 YEAR_RE = re.compile(r"^##\s+(\d{4})")
 MONTH_RE = re.compile(r"^###\s+([A-Za-z]+)")
 
+SHORT_STORY_RE = re.compile(r"\bshort\s+stor(?:y|ies)\b", re.IGNORECASE)
+
+def is_short_story_release(title: str, link: str) -> bool:
+    return bool(SHORT_STORY_RE.search(title) or "short-story" in link.lower())
+
 def parse_readme():
     # Load existing releases.json if present and non-empty
     old = {}
@@ -75,6 +80,8 @@ def parse_readme():
 
                 key = f"{title}::{vol}"
 
+                is_short_story = is_short_story_release(title, clean_link)
+
                 new_entry = {
                     "date": r.group("date").strip(),
                     "month": current_month,
@@ -84,6 +91,7 @@ def parse_readme():
                     "volume": vol,
                     "publisher": r.group("publisher").strip(),
                     "format": r.group("format").strip(),
+                    "is_short_story": is_short_story,
                 }
 
                 # Merge old fields (cover, isbn, slug, etc.)

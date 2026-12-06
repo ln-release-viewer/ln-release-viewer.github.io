@@ -15,13 +15,6 @@ import io
 import re
 
 STOPWORDS = {"the", "a", "an", "of", "and", "to", "in", "on", "for"}
-BOOKWALKER_ICON_PATTERNS = [
-    "favicon", "apple-icon", "icon.png", "ogp", "default", "logo"
-]
-
-BOOKWALKER_PLACEHOLDER_PATTERNS = [
-    "noimage", "comingsoon", "no-cover", "nocover", "placeholder"
-]
 
 def normalize_title(t: str) -> list[str]:
     t = t.lower()
@@ -78,241 +71,6 @@ class CoverScraper:
         self.squareenix = SquareEnixScraper()
         self.hanashimedia = HanashiMediaScraper()
         self.generic = GenericScraper()
-
-    # BOOKWALKER SEARCH -> FETCH -> PARSE
-    async def bookwalker_search_and_fetch(self, title: str, volume: str) -> str | None:
-        print(f"[BW] Searching for: {title} Vol {volume}")
-
-        # Normalize query
-        q = (
-            title.replace("’", "'")
-                .replace(":", "")
-                .replace(",", "")
-                .replace("(", "")
-                .replace(")", "")
-                .strip()
-        )
-        q = quote_plus(title)
-        search_url = f"https://bookwalker.com/browse?search={q}"
-        print(f"[BW] Search URL: {search_url}")
-
-        # Fetch search results
-        search_html = await self.fetch_page(search_url)
-        if not search_html:
-            print("[BW] No search HTML")
-            return None
-
-        from bs4 import BeautifulSoup
-        soup = BeautifulSoup(search_html, "html.parser")
-
-        # STEP 1 — Extract series links (Light Novel only)
-        series_links = []
-        for card in soup.select("div.book-card-grid-view-module__A8__ha__root"):
-            # Check if this card is a NOVEL
-            label = card.select_one("p.text-module__BtXIkG__text")
-            if not label:
-                continue
-            if "NOVEL" not in label.get_text(strip=True).upper():
-                continue
-
-            # Extract the series link
-            a = card.select_one("a[href*='/series/']")
-            if a:
-                series_links.append(a["href"])
-
-        print(f"[BW] Series links found: {len(series_links)}")
-        if not series_links:
-            return None
-
-        # Use the first LN series result
-        series_url = "https://bookwalker.com" + series_links[0]
-        print(f"[BW] Series URL: {series_url}")
-
-        # STEP 2 — Fetch series page
-        series_html = await self.fetch_page(series_url)
-        if not series_html:
-            print("[BW] No series HTML")
-            return None
-
-        soup = BeautifulSoup(series_html, "html.parser")
-
-        # Extract series title using multiple fallback selectors
-        series_title_el = (
-            soup.select_one("p[class*='title-page']") or
-            soup.select_one("p[class*='title']") or
-            soup.select_one("[class*='series']") or
-            soup.select_one("div[data-testid='series-title']") or
-            soup.select_one("title")
-        )
-
-        series_title = ""
-        if series_title_el:
-            series_title = series_title_el.get_text(strip=True)
-            # If we got the <title> tag, strip the " | BookWalker" suffix
-            if " | BookWalker" in series_title:
-                series_title = series_title.split(" | BookWalker")[0]
-
-        print(f"[BW] Series page title: {series_title}")
-
-
-
-        # Validate title similarity
-        def tokenize(t: str) -> list[str]:
-            t = t.lower()
-            t = re.sub(r"[^a-z0-9\s]", " ", t)
-            tokens = [w for w in t.split() if w not in STOPWORDS]
-            return tokens
-
-        ln_tokens = tokenize(title)
-        bw_tokens = tokenize(series_title)
-
-        ln_set = set(ln_tokens)
-        bw_set = set(bw_tokens)
-
-        overlap = ln_set & bw_set
-
-        print(f"[BW] Token overlap: {overlap}")
-
-        # 1. Require at least 2 meaningful tokens in common
-        if len(overlap) < 2:
-            print("[BW] Rejecting — insufficient token overlap")
-            return None
-
-        # 2. Require first token match (strong anchor)
-        if ln_tokens[0] != bw_tokens[0]:
-            print("[BW] Rejecting — first token mismatch")
-            return None
-
-        # 3. Require at least 50% of LN tokens to appear in BW tokens
-        coverage = len(overlap) / len(ln_set)
-        print(f"[BW] Coverage: {coverage:.2f}")
-
-        if coverage < 0.90:
-            print("[BW] Rejecting — insufficient coverage")
-            return None
-
-        print("[BW] Series accepted via token-based match")
-
-        # STEP 3 — Extract volume links
-        volume_links = []
-        for a in soup.find_all("a", href=True):
-            href = a["href"]
-            if "/volume/" in href:
-                volume_links.append(href)
-
-        print(f"[BW] Volume links found: {len(volume_links)}")
-        if not volume_links:
-            print("[BW] No volumes found on BookWalker")
-            return None
-
-        # Normalize all slugs
-        slugs = [v.lower() for v in volume_links]
-
-        # Detect if series is numeric or title-based
-        has_numbers = any(re.search(r"\d", s) for s in slugs)
-
-        # Normalize LNRelease title for matching
-        def slugify(t: str) -> str:
-            t = t.lower()
-            t = re.sub(r"[^a-z0-9]+", "-", t)
-            return t.strip("-")
-
-        title_slug = slugify(title)
-
-        chosen = None
-
-        # STEP 4A — Title-based matching (Rascal, Monogatari, Haruhi, etc.)
-        if not has_numbers:
-            print("[BW] Detected title-based series — matching by title slug")
-
-            for s in slugs:
-                if title_slug in s:
-                    chosen = s
-                    break
-
-            if not chosen:
-                print("[BW] No title-based match found")
-                return None
-
-        else:
-            # STEP 4B — Numeric matching
-            vol_norm = (
-                volume.lower()
-                    .replace("volume", "")
-                    .replace("vol.", "")
-                    .replace("vol", "")
-                    .strip()
-            )
-
-            print(f"[BW] Normalized volume: {vol_norm}")
-
-            patterns = []
-
-            # Fractional volumes
-            if "." in vol_norm:
-                major, minor = vol_norm.split(".", 1)
-                patterns += [
-                    f"volume-{major}-part-{minor}",
-                    f"volume-{major}-{minor}",
-                    f"volume-{major}.{minor}",
-                    f"volume-{major}_{minor}",
-                    f"{major}-part-{minor}",
-                    f"{major} part {minor}",
-                ]
-            else:
-                patterns += [
-                    f"volume-{vol_norm}",
-                    f"-vol-{vol_norm}",
-                    f"-volume-{vol_norm}",
-                    f"-{vol_norm}",
-                ]
-
-            print(f"[BW] Volume patterns: {patterns}")
-
-            for s in slugs:
-                if any(p in s for p in patterns):
-                    chosen = s
-                    break
-
-            # Fuzzy fallback
-            if not chosen:
-                major = vol_norm.split(".", 1)[0]
-                for s in slugs:
-                    if f"volume-{major}" in s:
-                        chosen = s
-                        break
-
-            if not chosen:
-                print("[BW] No numeric volume match found")
-                return None
-
-        # STEP 5 — Fetch volume page
-        volume_url = "https://bookwalker.com" + chosen
-        print(f"[BW] Volume URL: {volume_url}")
-
-        volume_html = await self.fetch_page(volume_url)
-        if not volume_html:
-            print("[BW] No volume HTML")
-            return None
-
-        # STEP 6 — Parse cover with strict validation
-        cover = self.bookwalker.parse(volume_html)
-        if not cover:
-            print("[BW] No valid cover found")
-            return None
-
-        # Reject icons or placeholders again (double safety)
-        lc = cover.lower()
-        if any(p in lc for p in BOOKWALKER_ICON_PATTERNS):
-            print("[BW] Rejected icon masquerading as cover")
-            return None
-
-        if any(p in lc for p in BOOKWALKER_PLACEHOLDER_PATTERNS):
-            print("[BW] Rejected placeholder cover")
-            return None
-
-        print(f"✔ BookWalker cover found for {title} Vol {volume}")
-        return cover
 
     # PLAYWRIGHT FETCH
     async def fetch_page(self, url: str) -> str | None:
@@ -386,7 +144,13 @@ class CoverScraper:
         return html
 
 
-    async def get_cover(self, url: str, title: str = None, volume: str = None) -> str | None:
+    async def get_cover(
+        self,
+        url: str,
+        title: str = None,
+        volume: str = None,
+        is_short_story: bool = False,
+    ) -> dict | str | None:
         # 1. Seven Seas (Selenium)
         if "sevenseasentertainment.com" in url:
             data = self.seven.get_cover(url)  # Returns dict: {"cover_url", "synopsis", "vendors"}
@@ -439,7 +203,13 @@ class CoverScraper:
 
         # 3. J-Novel Club
         if "j-novel.club" in url and volume:
-            result = await self.jnovel.parse(html, url=url, volume=volume)
+            result = await self.jnovel.parse(
+                html,
+                url=url,
+                volume=volume,
+                is_short_story=is_short_story,
+                title=title or "",
+            )
             if result and result.get("cover_url"):
                 print(f"✔ J-Novel Club cover & metadata saved for {title} vol {volume}")
                 return result
@@ -474,10 +244,18 @@ class CoverScraper:
             print(f"⚠️ Hanashi Media scraper completed, but no cover/synopsis found for {title} vol {volume}")
 
         # 7. BookWalker search fallback
-        # if title and volume:
-        #    bw_cover = await self.bookwalker_search_and_fetch(title, volume)
-        #    if bw_cover:
-        #        return bw_cover
+        # BookWalker cover lookup (exact volume only, no fallback)
+        if title and volume:
+            bw_cover = self.bookwalker.fetch_cover(title, volume)
+            if bw_cover:
+                try:
+                    resp = requests.get(bw_cover, timeout=10)
+                    if resp.status_code == 200 and not is_placeholder_image(resp.content):
+                        print(f"✔ BookWalker cover found for {title} Vol {volume}")
+                        return bw_cover
+                    print("[BW] Rejected placeholder cover image bytes")
+                except Exception as e:
+                    print(f"[BW] Error validating cover image: {e}")
 
         # 8. Generic fallback
         return self.generic.parse(html, expected_title=title)
