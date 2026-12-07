@@ -3112,6 +3112,10 @@
       {
         "name": "Barnes & Noble",
         "url": "https://www.barnesandnoble.com/s/9781718390171"
+      },
+      {
+        "name": "Apple Books",
+        "url": "https://books.apple.com/us/book/isbn9781718390171"
       }
     ],
     "isbn": "9781718390171",
@@ -3174,6 +3178,10 @@
       {
         "name": "Barnes & Noble",
         "url": "https://www.barnesandnoble.com/s/9781718333765"
+      },
+      {
+        "name": "Apple Books",
+        "url": "https://books.apple.com/us/book/isbn9781718333765"
       }
     ],
     "isbn": "9781718333765",
@@ -3713,6 +3721,10 @@
       {
         "name": "Barnes & Noble",
         "url": "https://www.barnesandnoble.com/s/9781718318700"
+      },
+      {
+        "name": "Apple Books",
+        "url": "https://books.apple.com/us/book/isbn9781718318700"
       }
     ],
     "isbn": "9781718318700",
@@ -3800,6 +3812,10 @@
       {
         "name": "Barnes & Noble",
         "url": "https://www.barnesandnoble.com/s/9781718396661"
+      },
+      {
+        "name": "Apple Books",
+        "url": "https://books.apple.com/us/book/isbn9781718396661"
       }
     ],
     "isbn": "9781718396661",
@@ -3829,6 +3845,10 @@
       {
         "name": "Barnes & Noble",
         "url": "https://www.barnesandnoble.com/s/9781718325807"
+      },
+      {
+        "name": "Apple Books",
+        "url": "https://books.apple.com/us/book/isbn9781718325807"
       }
     ],
     "isbn": "9781718325807",
@@ -3858,6 +3878,10 @@
       {
         "name": "Barnes & Noble",
         "url": "https://www.barnesandnoble.com/s/9781718347342"
+      },
+      {
+        "name": "Apple Books",
+        "url": "https://books.apple.com/us/book/isbn9781718347342"
       }
     ],
     "isbn": "9781718347342",
@@ -3916,6 +3940,10 @@
       {
         "name": "Barnes & Noble",
         "url": "https://www.barnesandnoble.com/s/9781718318403"
+      },
+      {
+        "name": "Apple Books",
+        "url": "https://books.apple.com/us/book/isbn9781718318403"
       }
     ],
     "isbn": "9781718318403",
@@ -4032,6 +4060,10 @@
       {
         "name": "Barnes & Noble",
         "url": "https://www.barnesandnoble.com/s/9781718396388"
+      },
+      {
+        "name": "Apple Books",
+        "url": "https://books.apple.com/us/book/isbn9781718396388"
       }
     ],
     "isbn": "9781718396388",
@@ -4140,6 +4172,10 @@
       {
         "name": "Barnes & Noble",
         "url": "https://www.barnesandnoble.com/s/9781718339866"
+      },
+      {
+        "name": "Apple Books",
+        "url": "https://books.apple.com/us/book/isbn9781718339866"
       }
     ],
     "isbn": "9781718339866",
@@ -4198,6 +4234,10 @@
       {
         "name": "Barnes & Noble",
         "url": "https://www.barnesandnoble.com/s/9781718344389"
+      },
+      {
+        "name": "Apple Books",
+        "url": "https://books.apple.com/us/book/isbn9781718344389"
       }
     ],
     "isbn": "9781718344389",
@@ -4227,6 +4267,10 @@
       {
         "name": "Barnes & Noble",
         "url": "https://www.barnesandnoble.com/s/9781718322783"
+      },
+      {
+        "name": "Apple Books",
+        "url": "https://books.apple.com/us/book/isbn9781718322783"
       }
     ],
     "isbn": "9781718322783",
@@ -4256,6 +4300,10 @@
       {
         "name": "Barnes & Noble",
         "url": "https://www.barnesandnoble.com/s/9781718380387"
+      },
+      {
+        "name": "Apple Books",
+        "url": "https://books.apple.com/us/book/isbn9781718380387"
       }
     ],
     "isbn": "9781718380387",
@@ -11428,7 +11476,9 @@
         "url": "https://bookwalker.com/volume/2EJHYF81NJMG/alya-sometimes-hides-her-feelings-in-russian-vol-10"
       }
     ],
-    "is_short_story": false
+    "is_short_story": false,
+    "cover": "/covers/alya-sometimes-hides-her-feelings-in-vol-10-a539ce.jpg",
+    "coverHash": "1123a34b26eb314ac6d1f1c36179b966"
   },
   {
     "date": "May 11",
