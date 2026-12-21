@@ -714,7 +714,7 @@
     "isbn": "9798855439519",
     "synopsis": "Asfi is never not busy, so it takes some doing to get her to accept a quest to investigate a mysterious ship that keeps showing up recently. But when she, Hermes Familia, and Lyu board the vessel, they are attacked by a horde of ghosts! They endure an endless stream of inexplicable phenomena while the ship takes them to a place that shouldn't exist—Asfi's lost homeland.",
     "cover": "/covers/is-it-wrong-to-try-to-vol-1-aacf2f.jpg",
-    "coverHash": "0647f8a39f7dc0af7a734c9c6d8d1c23",
+    "coverHash": "d2ec15fb8254499f25cb224d97753b83",
     "vendors": [
       {
         "name": "BookWalker",
@@ -1199,6 +1199,27 @@
     "date": "Dec 15",
     "month": "December",
     "year": 2026,
+    "title": "Apocalypse Bringer Mynoghra: World Conquest Starts with the Civilization of Ruin",
+    "link": "https://crossinfworld.com/Apocalypse-Bringer-Mynoghra-World-Conquest-Starts-with-the-Civilization-of-Ruin-Volume-8.html",
+    "volume": "8",
+    "publisher": "Cross Infinite World",
+    "format": "📖",
+    "is_short_story": false,
+    "isbn": "9798885602730",
+    "synopsis": "It’s Turtle Time!\n\nChaste Witch Vagia’s All-Faction Conference turned out to be a trap after all! But Takuto overturned the demand for his surrender by enacting a special ritual from Eternal Nations, buying Mynoghra a year’s worth of time. Taking advantage of the brief peace brought by the ritual, Takuto moves to unite the Dark Continent factions…!\n\nExplore, Expand, Exploit, Exterminate! A tactical fantasy world is waiting for heroes like you! Join Eternal Nations today!",
+    "cover": "/covers/apocalypse-bringer-mynoghra-world-conquest-starts-vol-8-5a7441.jpg",
+    "coverHash": "760210e2850f286aa8c27783b1d6e7a1",
+    "vendors": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/s?k=Apocalypse+Bringer+Mynoghra%3A+World+Conquest+Starts+with+the+Civilization+of+Ruin+volume+8+light+novel"
+      }
+    ]
+  },
+  {
+    "date": "Dec 15",
+    "month": "December",
+    "year": 2026,
     "title": "Chivalry of a Failed Knight",
     "link": "https://j-novel.club/series/chivalry-of-a-failed-knight#volume-13",
     "volume": "12",
@@ -1347,6 +1368,27 @@
       }
     ],
     "is_short_story": false
+  },
+  {
+    "date": "Dec 15",
+    "month": "December",
+    "year": 2026,
+    "title": "Poison for the Moon, Medicine for the Night",
+    "link": "https://bookwalker.com/volume/1WR5RGDEZKRG/poison-for-the-moon-medicine-for-the-night-volume-1-an-assassin-who-longs-for-death-and-a-vampire-marked-for-death",
+    "volume": "1",
+    "publisher": "Dokico",
+    "format": "🖥️",
+    "is_short_story": false,
+    "isbn": "9783987455124",
+    "synopsis": "An epic yuri-fantasy-adventure awaits.",
+    "cover": "/covers/poison-for-the-moon-medicine-for-vol-1-a1e418.jpg",
+    "coverHash": "6d786379da65bb6963cb0b7cabd16bab",
+    "vendors": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/s?k=Poison+for+the+Moon%2C+Medicine+for+the+Night+volume+1+light+novel"
+      }
+    ]
   },
   {
     "date": "Dec 15",
@@ -1618,6 +1660,69 @@
     "is_short_story": false
   },
   {
+    "date": "Dec 18",
+    "month": "December",
+    "year": 2026,
+    "title": "The Ryuo's Work Is Never Done!",
+    "link": "https://j-novel.club/series/the-ryuo-s-work-is-never-done#volume-16",
+    "volume": "16",
+    "publisher": "J-Novel Club",
+    "format": "🖥️",
+    "is_short_story": false,
+    "isbn": null,
+    "synopsis": "“Once I become Meijin—please accept my hand in marriage.”\n\nAyumu Kannabe has popped the question, but the real question is, can he really become an A Division-ranked master?! It’s up to Yaichi—and the others who witnessed the outburst—to turn that proposal into a reality! Meanwhile, Ai Hinatsuru is taking on her first title match...and it’s going to be a doozy! Competitor Rina Shakando has a dark past, connected sinisterly to Shogi’s own underworld; both will have the spotlight on them, illuminating twists as the match progresses. Two pairs. Two fierce battles. The Shogi intensifies and heats up as Ai and Yaichi set their goals!",
+    "cover": "/covers/the-ryuos-work-is-never-done-vol-16-59696a.jpg",
+    "coverHash": "d2c7a03f79102609549a8046237ad8ff",
+    "vendors": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/s?k=The+Ryuo%27s+Work+Is+Never+Done%21+volume+16+light+novel"
+      }
+    ]
+  },
+  {
+    "date": "Dec 18",
+    "month": "December",
+    "year": 2026,
+    "title": "The Ryuo's Work Is Never Done!",
+    "link": "https://j-novel.club/series/the-ryuo-s-work-is-never-done#volume-17",
+    "volume": "17",
+    "publisher": "J-Novel Club",
+    "format": "🖥️",
+    "is_short_story": false,
+    "isbn": null,
+    "synopsis": "“I will become a professional player!”\n\nAi Hinatsuru has made her declaration of intent! Now that the Conferring Ceremony is over, she must face a tidal wave of pros in the Division Matches. But why is everyone acting so odd...? Meanwhile, a supercomputer has predicted the next 100 years of Shogi, plunging Yaichi uncomfortably into despair. The last thing he needs is the reappearance of Ginko, whom fate more than programming seems to insist get in the way! It’s heart-wrenching, but these players are fighting for their futures. “Destiny! Get out of my way! This Rook—is going through!”",
+    "cover": "/covers/the-ryuos-work-is-never-done-vol-17-59696a.jpg",
+    "coverHash": "82fe3510ba5b7a591bba1c7433fd770a",
+    "vendors": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/s?k=The+Ryuo%27s+Work+Is+Never+Done%21+volume+17+light+novel"
+      }
+    ]
+  },
+  {
+    "date": "Dec 18",
+    "month": "December",
+    "year": 2026,
+    "title": "The Ryuo's Work Is Never Done!",
+    "link": "https://j-novel.club/series/the-ryuo-s-work-is-never-done#volume-18",
+    "volume": "18",
+    "publisher": "J-Novel Club",
+    "format": "🖥️",
+    "is_short_story": false,
+    "isbn": "9784815622435",
+    "synopsis": "“As far as I’m concerned, Shogi is over.”\n\nAi Yashajin boldly claims that the Awaji supercomputer has every solution to Shogi. Yaichi feels increasingly isolated after his matches with Awaji and has his title match against his best friend draws near. From Ai to A.I., is the future Awaji shows real or just a mirage? Ai Hinatsuru believes in carving her own path and confronts the future she wishes to build head-on! Light clashes against Dark!",
+    "cover": "/covers/the-ryuos-work-is-never-done-vol-18-59696a.jpg",
+    "coverHash": "dc1a2f855f0d8a811fe609101445c6e7",
+    "vendors": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/s?k=The+Ryuo%27s+Work+Is+Never+Done%21+volume+18+light+novel"
+      }
+    ]
+  },
+  {
     "date": "Dec 21",
     "month": "December",
     "year": 2026,
@@ -1786,7 +1891,7 @@
     "isbn": "9781961788978",
     "synopsis": "Alban realizes the truth: he’s a villainous noble in a novel.\r\n\r\nAnd if he follows the script, he’ll lose a duel to the hero, fall into ruin, and die forgotten. Determined to avoid that ending, he finally drags himself into sword and magic training—actually working for once.\r\n\r\nThen trouble arrives in the form of his new bride: the infamous villainess, Leticia, a girl surrounded by nothing but terrible rumors.\r\n\r\nExcept… the moment Alban meets her, he’s struck speechless. She’s exactly his type—an incredible wife in every way.\r\n\r\nThe “villainess” reputation? A scheme by her former fiancé. In truth, Leticia quietly shelters and cares for homeless children with a kindness that borders on angelic.\r\n\r\nAlban nearly forgets his own downfall-avoidance plan. Instead, he decides to thaw her guarded heart by force—and to take revenge on the trash of a duke who framed the woman he loves.\r\n\r\nUsing their notorious “villain couple” image as bait, they lure their enemies out into the open…\r\n\r\n“If you get in our way, we’ll just crush you.”\r\n\r\nA ruthless, deliciously satisfying revenge-and-reversal fantasy starring the most dangerous villain × villain married couple!\n\n✨ Hanashi Media Exclusive: this edition includes a bonus short story you can only get here at Hanashi Media.",
     "cover": "/covers/a-dumped-villainess-married-me-a-vol-1-f9c072.jpg",
-    "coverHash": "fc6a6d086a06a9c3836fefc982257f3e",
+    "coverHash": "ea5636897bff41ed49318f2585bdd0b9",
     "vendors": [
       {
         "name": "Amazon",
@@ -1871,7 +1976,7 @@
     "publisher": "Seven Seas Entertainment",
     "format": "🖥️",
     "isbn": "9798895615706",
-    "synopsis": "WHEN THE SAINTS GO MARCHING IN\n\nSo far, Cain’s new life after reincarnating into another world has certainly kept him on his toes. The blessings he received from the gods on his fifth birthday are some of the strongest around, and his power does not go unnoticed.\n\nSo when the Adventurer’s Guild leaves the town of Drientl a wreck, the leaders of the Esfort Kingdom promote Cain, a mere twelve years old, as lord to clean up the mess. With one success after another, Cain is up for any task that comes his way—but can he handle being guard to a Holy Woman?",
+    "synopsis": "WHEN THE SAINTS GO MARCHING IN\n\nSo far, Cain’s new life after reincarnating into another world has certainly kept him on his toes. The blessings he received from the gods on his fifth birthday are some of the strongest around, and his power does not go unnoticed.\n\nSo when the Adventurer’s Guild leaves the town of Drientl a wreck, the leaders of the Esfort Kingdom promote Cain, a mere twelve-year-old, as lord to clean up the mess. With one success after another, Cain is up for any task that comes his way—but can he handle being a guard to a Holy Woman?",
     "cover": "/covers/chronicles-of-an-aristocrat-reborn-in-vol-4-e27756.jpg",
     "coverHash": "e56733cef567bde9fcfda29a8c184f6d",
     "vendors": [
@@ -2401,7 +2506,7 @@
     "isbn": "9798953136082",
     "synopsis": "As if the universe heard him, his journey begins sooner than expected. On his way home, he suddenly finds himself stranded in another world-a strange, game-like place governed by levels, magic, skills, and other fantastical rules. And before he knows it, he's acquired tremendous power without even having to work for it.\r\n\r\nWith that kind of strength at his disposal, three paths lie before him: side with humanity and become a hero, join the demons and unleash chaos upon the world... or choose neither and use his newfound power for nothing more than his own amusement.\r\n\r\nFor him, the choice is obvious.\r\n\r\nAnd so begins one thirty-something nobody's journey through another world, living exactly as he pleases until he gets bored!",
     "cover": "/covers/living-it-up-in-another-world-vol-1-d9afaf.jpg",
-    "coverHash": "d6d17f8f49f0b8e2257a3e802d116d84",
+    "coverHash": "960f36bf6fd5a1ee9d9e0ad5d00d9322",
     "vendors": [
       {
         "name": "Amazon",
@@ -2512,6 +2617,35 @@
     "cover": "/covers/you-were-experienced-i-was-not-vol-10-5088c3.jpg",
     "coverHash": "a5ee6d1e710b0f29dc48e227c2ec5b6d",
     "is_short_story": false
+  },
+  {
+    "date": "Jan 07",
+    "month": "January",
+    "year": 2027,
+    "title": "Heroine? Saint? No, I'm an All-Works Maid (And Proud of It)!",
+    "link": "https://sevenseasentertainment.com/books/heroine-saint-no-im-an-all-works-maid-and-proud-of-it-light-novel-vol-8/",
+    "volume": "8",
+    "publisher": "Seven Seas Entertainment",
+    "format": "🖥️",
+    "isbn": "9798897659135",
+    "synopsis": "MICAH’S TIME TO SHINE\n\nThe mad maid is having a crisis. Bereft of her saintly powers, Melody is left without her magic and thus forced to conduct her domestic duties the old fashioned way: with a bit of elbow grease. Not that Melody minds too much! But dark clouds are gathering, and all signs point to the Dark One’s untimely return as unrest spreads and negativity coalesces. And if no one else is going to do anything about it, Micah will! And so the young maid’s quest begins. But will Micah find the panacea she needs to cure Melody of her strange malady in time, or the capital will fall to darkness?",
+    "vendors": [
+      {
+        "name": "BookWalker",
+        "url": "https://bookwalker.com/series/3671KMSP9Y3G/heroine-saint-no-im-an-all-works-maid-and-proud-of-it"
+      },
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/s?k=Heroine%3F+Saint%3F+No%2C+I%27m+an+All-Works+Maid+%28And+Proud+of+It%29%21+volume+8+light+novel"
+      },
+      {
+        "name": "Barnes & Noble",
+        "url": "https://www.barnesandnoble.com/s/9798897659135"
+      }
+    ],
+    "is_short_story": false,
+    "cover": "/covers/heroine-saint-no-im-an-all-works-vol-8-616e87.jpg",
+    "coverHash": "68b00dcee1c8c26a062106b7a58f042b"
   },
   {
     "date": "Jan 07",
@@ -2629,26 +2763,26 @@
     "date": "Jan 09",
     "month": "January",
     "year": 2027,
-    "title": "Shimotsuki-San Has a Thing for a Background Character",
+    "title": "Shimotsuki-san Has a Thing for a Background Character",
     "link": "https://hanashi.media/ebooks/shimotsuki-san-has-a-thing-for-a-background-character-vol-1",
     "volume": "1",
     "publisher": "Hanashi Media",
     "format": "🖥️",
+    "is_short_story": false,
     "isbn": "9781961788985",
     "synopsis": "To everyone else, he's just a background character. To her, he's the only one who matters.\r\n\r\n\"You're the only one who's special to me.\"\r\n\r\nWhen Koutaro Nakayama returns to school after classes to retrieve something he forgot, he finds Shiho Shimotsuki fast asleep in an empty classroom.\r\n\r\nRumor has it that Shiho is the girl Ryoma Ryuzaki truly has his sights set on. Popular with seemingly every girl in class, Ryoma is already well on his way to forming a harem. Yet Shiho remains as expressionless as ever-not a single person has ever seen her smile.\r\n\r\nSo why are her pale fingers wrapped around Koutaro's hand?!\r\n\r\nAnd so begins a secret relationship between the heroine and the background character she was never supposed to notice!",
-    "cover": "/covers/shimotsuki-san-has-a-thing-for-a-vol-1-c9bfb6.jpg",
+    "cover": "/covers/shimotsuki-san-has-a-thing-for-a-vol-1-14da1e.jpg",
     "coverHash": "002feab46e96103413c3b5d784b14920",
     "vendors": [
       {
         "name": "Amazon",
-        "url": "https://www.amazon.com/s?k=Shimotsuki-San+Has+a+Thing+for+a+Background+Character+volume+1+light+novel"
+        "url": "https://www.amazon.com/s?k=Shimotsuki-san+Has+a+Thing+for+a+Background+Character+volume+1+light+novel"
       },
       {
         "name": "Apple Books",
         "url": "https://books.apple.com/us/book/isbn9781961788985"
       }
-    ],
-    "is_short_story": false
+    ]
   },
   {
     "date": "Jan 11",
@@ -2902,7 +3036,7 @@
     "isbn": "9798855447248",
     "synopsis": "The No-life Gamers find that everything is not well in the Prostia Empire. As he scrambles to unlock a new Summon and rig the Songstress Contest to obtain new gear, Allen struggles to find any trace of Beast Crown Prince Beku—the man who incited a failed rebellion against his nation and was forced to flee. After Allen and his friends split up, each tending to their own tasks, Allen notices that his merchant friend, Pelomas, is missing! Where could he have gone?! Was he just wandering about, or was he abducted? Time is not on Allen’s side. If the effects of Mimic wear off on Pelomas, he will transform back into a human and drown in the underwater empire! This already awful situation takes a turn for the worse when Allen is stopped by the Demon Lord himself! Why is the Demon Lord here anyway?! Can the Summoner save his friend? Or will Pelomas meet a grisly, hellish end without proving his devotion to his beloved Fiona?",
     "cover": "/covers/hell-mode-vol-11-098017.jpg",
-    "coverHash": "3216230a59aef2d6ad1c9478adab6195",
+    "coverHash": "008900730be6467ad964339f59073a27",
     "vendors": [
       {
         "name": "BookWalker",
@@ -3163,7 +3297,7 @@
     "isbn": "9798855430165",
     "synopsis": "Yoishi the tavernkeeper has a big problem with adventurers...because they have awful diets! One day, some rookie adventurers happen to bring back the bitter stone walnut from the dungeon, considered by many to be inedible. Hoping to find a way to incorporate it into a new dish, Yoishi taps into his knowledge of previous eras and embarks on a new culinary adventure!",
     "cover": "/covers/the-chef-of-the-adventurers-tavern-vol-1-f1f0f6.jpg",
-    "coverHash": "c3d92a7ba5ae78ee3f553c121e88083f",
+    "coverHash": "59468af00e22d7a9fbc55dfda826c252",
     "vendors": [
       {
         "name": "BookWalker",
@@ -3250,7 +3384,7 @@
     "isbn": "9781975391096",
     "synopsis": "Anos successfully avenges the death of his father by defeating his mortal enemy, Graham. In the aftermath of regaining most of his lost memories from the Erial, something abnormal happens to Sasha, whom he entrusted with the final Star of Creation; she proclaims herself the reincarnation of Abernyu, the Goddess of Destruction. In order to confirm the truth, Anos and his friends follow the fragments of her revived memories and explore the depths of the Demon Castle Delsgade, where they find traces of Abernyu everywhere. The Goddess of Creation who made the world, and her sister the Goddess of Destruction: the secrets of these two gods are about to be revealed in volume 9, Demon Castle Depths arc!",
     "cover": "/covers/the-misfit-of-demon-king-academy-vol-9-2057fd.jpg",
-    "coverHash": "419d40d4b3682b419d473b70a0818e14",
+    "coverHash": "a99c8afaec53e5a4ca21f75a6e230a1e",
     "vendors": [
       {
         "name": "BookWalker",
@@ -3534,7 +3668,7 @@
     "publisher": "Seven Seas Entertainment",
     "format": "📖",
     "isbn": "9798895615706",
-    "synopsis": "WHEN THE SAINTS GO MARCHING IN\n\nSo far, Cain’s new life after reincarnating into another world has certainly kept him on his toes. The blessings he received from the gods on his fifth birthday are some of the strongest around, and his power does not go unnoticed.\n\nSo when the Adventurer’s Guild leaves the town of Drientl a wreck, the leaders of the Esfort Kingdom promote Cain, a mere twelve years old, as lord to clean up the mess. With one success after another, Cain is up for any task that comes his way—but can he handle being guard to a Holy Woman?",
+    "synopsis": "WHEN THE SAINTS GO MARCHING IN\n\nSo far, Cain’s new life after reincarnating into another world has certainly kept him on his toes. The blessings he received from the gods on his fifth birthday are some of the strongest around, and his power does not go unnoticed.\n\nSo when the Adventurer’s Guild leaves the town of Drientl a wreck, the leaders of the Esfort Kingdom promote Cain, a mere twelve-year-old, as lord to clean up the mess. With one success after another, Cain is up for any task that comes his way—but can he handle being a guard to a Holy Woman?",
     "cover": "/covers/chronicles-of-an-aristocrat-reborn-in-vol-4-e27756.jpg",
     "coverHash": "e56733cef567bde9fcfda29a8c184f6d",
     "vendors": [
@@ -3892,7 +4026,7 @@
     "isbn": "9798953136112",
     "synopsis": "Time to hunt some monsters—and enjoy some delicious meat!\n\nLil, the young adventurer, can barely contain her excitement as she heads to the guild. Now that she's an E-rank adventurer, she's finally ready to take on the monster-hunting quests she's always dreamed of!\n\nWith her equipment gathered and her training complete, she's prepared for anything!\n\nOr so she thought.\n\nDespite all her hard work, taking on quests alone proves more difficult than expected. But everything begins to change when she meets Roy, a fellow young adventurer.\n\n\"You've got such amazing equipment, and you can use magic too? That's incredible!\"\n\n\"There's a hunting ground where you can earn that much in a single day!?\"\n\nThe two quickly hit it off and decide to team up for their first monster-hunting adventure together!\n\nAnd what better reward for their first successful teamwork than a mouthwatering feast of whole-roasted monster meat, so delicious that every bite brings pure happiness!?\n\nOne step closer to leaving her refugee days behind, one delicious meal at a time!\n\nThe second volume of this heartwarming, slice-of-life fantasy follows a hardworking reincarnated girl as she steadily builds a better life in another world!\n\nIncludes three brand-new bonus stories written exclusively for this volume!",
     "cover": "/covers/i-was-reborn-as-a-refugee-vol-2-0802c1.jpg",
-    "coverHash": "7a547ad23ea539ae25e0602a4a954f13",
+    "coverHash": "7af07e022b2be485a757bccd0cf8797a",
     "vendors": [
       {
         "name": "Amazon",
@@ -4265,6 +4399,10 @@
       {
         "name": "Barnes & Noble",
         "url": "https://www.barnesandnoble.com/s/9781718316744"
+      },
+      {
+        "name": "Apple Books",
+        "url": "https://books.apple.com/us/book/isbn9781718316744"
       }
     ],
     "isbn": "9781718316744",
@@ -4294,6 +4432,10 @@
       {
         "name": "Barnes & Noble",
         "url": "https://www.barnesandnoble.com/s/9781718372122"
+      },
+      {
+        "name": "Apple Books",
+        "url": "https://books.apple.com/us/book/isbn9781718372122"
       }
     ],
     "isbn": "9781718372122",
@@ -4323,6 +4465,10 @@
       {
         "name": "Barnes & Noble",
         "url": "https://www.barnesandnoble.com/s/9781718358720"
+      },
+      {
+        "name": "Apple Books",
+        "url": "https://books.apple.com/us/book/isbn9781718358720"
       }
     ],
     "isbn": "9781718358720",
@@ -4352,6 +4498,10 @@
       {
         "name": "Barnes & Noble",
         "url": "https://www.barnesandnoble.com/s/9781718376069"
+      },
+      {
+        "name": "Apple Books",
+        "url": "https://books.apple.com/us/book/isbn9781718376069"
       }
     ],
     "isbn": "9781718376069",
@@ -4464,6 +4614,10 @@
       {
         "name": "Barnes & Noble",
         "url": "https://www.barnesandnoble.com/s/9781718330627"
+      },
+      {
+        "name": "Apple Books",
+        "url": "https://books.apple.com/us/book/isbn9781718330627"
       }
     ],
     "isbn": "9781718330627",
@@ -4493,6 +4647,10 @@
       {
         "name": "Barnes & Noble",
         "url": "https://www.barnesandnoble.com/s/9781718311602"
+      },
+      {
+        "name": "Apple Books",
+        "url": "https://books.apple.com/us/book/isbn9781718311602"
       }
     ],
     "isbn": "9781718311602",
@@ -4622,6 +4780,10 @@
       {
         "name": "Barnes & Noble",
         "url": "https://www.barnesandnoble.com/s/9781718314528"
+      },
+      {
+        "name": "Apple Books",
+        "url": "https://books.apple.com/us/book/isbn9781718314528"
       }
     ],
     "isbn": "9781718314528",
@@ -4709,6 +4871,10 @@
       {
         "name": "Barnes & Noble",
         "url": "https://www.barnesandnoble.com/s/9781718377721"
+      },
+      {
+        "name": "Apple Books",
+        "url": "https://books.apple.com/us/book/isbn9781718377721"
       }
     ],
     "isbn": "9781718377721",
@@ -4738,6 +4904,10 @@
       {
         "name": "Barnes & Noble",
         "url": "https://www.barnesandnoble.com/s/9781718387805"
+      },
+      {
+        "name": "Apple Books",
+        "url": "https://books.apple.com/us/book/isbn9781718387805"
       }
     ],
     "isbn": "9781718387805",
@@ -4792,6 +4962,10 @@
       {
         "name": "Amazon",
         "url": "https://www.amazon.com/s?k=In+Another+World+with+My+Cat%3A+A+Software+Engineer+Uses+Code+to+Master+Magic+and+Build+a+Territory+volume+1+light+novel"
+      },
+      {
+        "name": "Apple Books",
+        "url": "https://books.apple.com/us/book/isbn9798905684562"
       }
     ],
     "isbn": "9798905684562",
@@ -4821,6 +4995,10 @@
       {
         "name": "Barnes & Noble",
         "url": "https://www.barnesandnoble.com/s/9781718311985"
+      },
+      {
+        "name": "Apple Books",
+        "url": "https://books.apple.com/us/book/isbn9781718311985"
       }
     ],
     "isbn": "9781718311985",
@@ -4850,12 +5028,45 @@
       {
         "name": "Barnes & Noble",
         "url": "https://www.barnesandnoble.com/s/9781718396166"
+      },
+      {
+        "name": "Apple Books",
+        "url": "https://books.apple.com/us/book/isbn9781718396166"
       }
     ],
     "isbn": "9781718396166",
     "synopsis": "As Cedre Weber learns more about Tory Noelle, he stumbles upon some dangerous state secrets. One night, his life is threatened by an assassin who intends to silence him, claiming that he has to die because of the country’s savior: Bern Varou. However, underneath her hood, he discovers that the assassin looks exactly like Tory Noelle! Not only that, she even seems to know him. Could this cold-blooded killer really be Combat Medic Tory Noelle? What is he to her? And what kind of man really is Bern Varou? When the assassin learns that Tory wrote about Bern Varou in her diary, she spares Cedre for now. The two learn about how the Austinese Army was preparing for its decisive battle with Sabat, Tory’s assignment under a proper health department of experienced combat medics, and the true wickedness of the man named Bern Varou.",
     "cover": "/covers/miss-medics-diary-at-war-vol-4-63cacd.jpg",
     "coverHash": "7effc6649987773b0f8b1d065d8c405a",
+    "is_short_story": false
+  },
+  {
+    "date": "Feb 04",
+    "month": "February",
+    "year": 2027,
+    "title": "The Too-Perfect Saint: Tossed Aside by My Fiancé and Sold to Another Kingdom",
+    "link": "https://sevenseasentertainment.com/books/the-too-perfect-saint-tossed-aside-by-my-fiance-and-sold-to-another-kingdom-light-novel-vol-8/",
+    "volume": "8",
+    "publisher": "Seven Seas Entertainment",
+    "format": "🖥️",
+    "isbn": "9798897656561",
+    "synopsis": "ANCIENT BLOODLINES, ANCIENT PLOTS\n\nWith her sister Mia happily married off and Prince Fernand on the throne of Girtonia, Philia’s world seems, at last, to be settling into a hard-won peace. But then a missive arrives from the pope, asking her to go to Erza’s aid! It seems a complicated family legacy has caught up with the exorcist, who has become a pawn in someone’s plot to undo the severing of Heaven from the Demon Realm. Philia races at once to help her dear friend—but the Pope isn’t sending her alone. Who is this mysterious sorcerer he has chosen to accompany her? And what do you mean, he’s been alive for over a thousand years?!",
+    "cover": "/covers/the-too-perfect-saint-tossed-aside-by-vol-8-88f474.jpg",
+    "coverHash": "2914a1b8eea7e995d7cc16f7651c4671",
+    "vendors": [
+      {
+        "name": "BookWalker",
+        "url": "https://bookwalker.com/series/3NZJJXZE7V3G/the-too-perfect-saint-tossed-aside-by-my-fiance-and-sold-to-another-kingdom"
+      },
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/s?k=The+Too-Perfect+Saint%3A+Tossed+Aside+by+My+Fianc%C3%A9+and+Sold+to+Another+Kingdom+volume+8+light+novel"
+      },
+      {
+        "name": "Barnes & Noble",
+        "url": "https://www.barnesandnoble.com/s/9798897656561"
+      }
+    ],
     "is_short_story": false
   },
   {
@@ -4879,6 +5090,10 @@
       {
         "name": "Barnes & Noble",
         "url": "https://www.barnesandnoble.com/s/9781718305984"
+      },
+      {
+        "name": "Apple Books",
+        "url": "https://books.apple.com/us/book/isbn9781718305984"
       }
     ],
     "isbn": "9781718305984",
@@ -5349,7 +5564,7 @@
     "isbn": "9798855442014",
     "synopsis": "A serial killer is on the loose, targeting Backlund’s most vulnerable. Police and private detectives alike are on the case, including Sherlock Moriarty, who knows there might be more to these slayings than meets the eye. Are they just the acts of a bloodthirsty murderer? Or is there something mystical at play? And can this be another opportunity for Klein to further his search for a path to ever greater power?",
     "cover": "/covers/lord-of-mysteries-vol-5-190e47.jpg",
-    "coverHash": "042eb02848158c3af623dc1d545ce751",
+    "coverHash": "abb989450bad16dbc322dc1385f5bd84",
     "vendors": [
       {
         "name": "Amazon",
@@ -5581,7 +5796,7 @@
     "isbn": "9781718397996",
     "synopsis": "While trying to get a good seat for the fireworks show, Jin is suddenly caught up in his sister’s hero summoning and whisked away to another world. As compensation for the mix-up, the gods grant him overpowered skills, a house, and helpful items. But Jin has no intention of making a name for himself like his sister. No, his goal is to keep his distance from her heroic business and settle into a life of peace and comfort away from it all. But in a world overrun with gods and monsters, even a quiet life can turn into an adventure!",
     "cover": "/covers/nowhere-isekai-peace-over-power-for-vol-1-2eef5d.jpg",
-    "coverHash": "cbc0a447ecc45461292390b791cf55c1",
+    "coverHash": "7dad4ef8f4d8ec2683b62b456fdf3000",
     "is_short_story": false
   },
   {
@@ -6099,7 +6314,7 @@
     "link": "https://sevenseasentertainment.com/books/heroine-saint-no-im-an-all-works-maid-and-proud-of-it-light-novel-vol-8/",
     "volume": "8",
     "publisher": "Seven Seas Entertainment",
-    "format": "🖥️📖",
+    "format": "📖",
     "isbn": "9798897659135",
     "synopsis": "MICAH’S TIME TO SHINE\n\nThe mad maid is having a crisis. Bereft of her saintly powers, Melody is left without her magic and thus forced to conduct her domestic duties the old fashioned way: with a bit of elbow grease. Not that Melody minds too much! But dark clouds are gathering, and all signs point to the Dark One’s untimely return as unrest spreads and negativity coalesces. And if no one else is going to do anything about it, Micah will! And so the young maid’s quest begins. But will Micah find the panacea she needs to cure Melody of her strange malady in time, or the capital will fall to darkness?",
     "vendors": [
@@ -6398,9 +6613,9 @@
       }
     ],
     "isbn": "9798905686429",
-    "synopsis": "DIGITAL EXCLUSIVE!",
+    "synopsis": "DIGITAL EXCLUSIVE!\n\nI WILL MARCH INTO DARKNESS TO SURVIVE\n\nAt last, I’ve been tasked with a mission outside the home: an assassination. While my peers and I disguise ourselves as children of the town, masked in innocence and aping love and friendship, we corner our target—a branch leader of the influential Holy Sword organization.\n\nWe spring our trap, only for trouble to ensnare us in turn. For the outside world is nothing like what we know. It disturbs my teammates. It changes them. And now we are on our own. Help is out of the question, and there are none I trust from the home. For survival, my morals are corrupted as I cross even more lines. But the appearance of a legendary sword master may change everything.",
     "cover": "/covers/reborn-as-an-assassins-apprentice-vol-3-45cbc7.jpg",
-    "coverHash": "ab0360b7b4aa31379215a93cfb5f437c",
+    "coverHash": "9390f1122072126aa478ed0969454c5b",
     "is_short_story": false
   },
   {
@@ -6706,6 +6921,25 @@
     "date": "Mar 09",
     "month": "March",
     "year": 2027,
+    "title": "Kafka's Journey",
+    "link": "https://yenpress.com/titles/9798855439977-kafka-s-journey",
+    "volume": "1",
+    "publisher": "Yen Press",
+    "format": "🖥️📖",
+    "is_short_story": false,
+    "isbn": "9798855439977",
+    "synopsis": "Within an island floating in the sky, there is an underground village of elderly people and one child—Kafka. The adults have taken care of the girl and asked for a single thing in return: She must never leave the village. When her grandfather was alive, that wasn’t a problem. But after he passed away, her days became dull, and the village feels stifling. Inspired by her grandfather’s stories of his adventures around the globe, Kafka longs to experience the outside world for herself. When a visitor from the surface tells her about life beyond the village, Kafka can’t take it anymore. Her only way out is her grandfather’s old plane. Never mind that she hasn’t flown one before! After everything her grandfather taught her, how hard could it be? Join Kafka’s journey as she broadens her horizons, makes friends her own age, and finally learns the sad truth about why her village was cut off from the rest of the world.",
+    "vendors": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/s?k=Kafka%27s+Journey+volume+1+light+novel"
+      }
+    ]
+  },
+  {
+    "date": "Mar 09",
+    "month": "March",
+    "year": 2027,
     "title": "My Instant Death Ability Is So Overpowered, No One in This Other World Stands a Chance Against Me!",
     "link": "https://yenpress.com/titles/9781975374037-my-instant-death-ability-is-so-overpowered-no-one-in-this-other-world-stands-a-chance-against-me-vol-13-light-novel",
     "volume": "13",
@@ -6849,31 +7083,6 @@
     "date": "Mar 09",
     "month": "March",
     "year": 2027,
-    "title": "Reincarnated in a Mafia Dating Sim",
-    "link": "https://tokyopop.com/products/9781427888006_reincarnated-in-a-mafia-dating-sim-volume-1-light-novel",
-    "volume": "1",
-    "publisher": "TOKYOPOP",
-    "format": "📖",
-    "isbn": "9781427888006",
-    "synopsis": "Francesca once lived the life of a granddaughter of the local yakuza boss...but when she is reincarnated into the body of the main character of a mafia dating sim, Francesca, her goal in life becomes a simple one. \"I want friends!\" But to live the life of a normal high school girl is not going to be an easy one...especially when she's part of one of the five major mafia families, and she's even betrothed to the big bad villain of the game! Just as things seem to to turn bleaker and bleaker for poor Francesca, her fiance and villain of the game, Leonardo, proposes a suggestion... \"Why don't I be your friend?\" Francesca can't be any happier! Now she just needs to use her quick wit and guts to avoid the dreaded dead end!",
-    "cover": "/covers/reincarnated-in-a-mafia-dating-sim-vol-1-31ef6e.jpg",
-    "coverHash": "97b926e173ce4ac258049ada7e127591",
-    "vendors": [
-      {
-        "name": "Amazon",
-        "url": "https://www.amazon.com/s?k=Reincarnated+in+a+Mafia+Dating+Sim+volume+1+light+novel"
-      },
-      {
-        "name": "Barnes & Noble",
-        "url": "https://www.barnesandnoble.com/s/9781427888006"
-      }
-    ],
-    "is_short_story": false
-  },
-  {
-    "date": "Mar 09",
-    "month": "March",
-    "year": 2027,
     "title": "Rise of the Lowborn: Ascending the Ranks by Crushing Incompetent Nobles",
     "link": "https://yenpress.com/titles/9798855426991-rise-of-the-lowborn-ascending-the-ranks-by-crushing-incompetent-nobles-vol-2",
     "volume": "2",
@@ -6984,33 +7193,6 @@
     "date": "Mar 09",
     "month": "March",
     "year": 2027,
-    "title": "The Eminence in Shadow",
-    "link": "https://yenpress.com/titles/9798855447224-the-eminence-in-shadow-vol-7-light-novel",
-    "volume": "7",
-    "publisher": "Yen Press",
-    "format": "🖥️📖",
-    "isbn": "9798855447224",
-    "synopsis": "A succession battle for the throne is underway in the elf country following the sudden and suspicious death of their king Anolion. Several competing factions nominate their greatest fighters to represent their candidates, and among them are some familiar faces: Beatrix the Sword Saint and even Shadow Garden’s own Alpha, who has assumed a masculine disguise. And she’s not the only one—Cid adopts a new shadowbroker role of the wise, mysterious teacher to a young elf girl who is desperate to stake her claim as the next elven monarch!",
-    "vendors": [
-      {
-        "name": "BookWalker",
-        "url": "https://bookwalker.com/volume/0DXVJE0KS29G/the-eminence-in-shadow-vol-7"
-      },
-      {
-        "name": "Amazon",
-        "url": "https://www.amazon.com/s?k=The+Eminence+in+Shadow+volume+7+light+novel"
-      },
-      {
-        "name": "Barnes & Noble",
-        "url": "https://www.barnesandnoble.com/s/9798855447224"
-      }
-    ],
-    "is_short_story": false
-  },
-  {
-    "date": "Mar 09",
-    "month": "March",
-    "year": 2027,
     "title": "The Returned Tyrant Princess Rewrites Her Dark Past",
     "link": "https://yenpress.com/titles/9798855423723-the-returned-tyrant-princess-rewrites-her-dark-past-vol-1",
     "volume": "1",
@@ -7044,7 +7226,7 @@
     "link": "https://sevenseasentertainment.com/books/the-too-perfect-saint-tossed-aside-by-my-fiance-and-sold-to-another-kingdom-light-novel-vol-8/",
     "volume": "8",
     "publisher": "Seven Seas Entertainment",
-    "format": "🖥️📖",
+    "format": "📖",
     "isbn": "9798897656561",
     "synopsis": "ANCIENT BLOODLINES, ANCIENT PLOTS\n\nWith her sister Mia happily married off and Prince Fernand on the throne of Girtonia, Philia’s world seems, at last, to be settling into a hard-won peace. But then a missive arrives from the pope, asking her to go to Erza’s aid! It seems a complicated family legacy has caught up with the exorcist, who has become a pawn in someone’s plot to undo the severing of Heaven from the Demon Realm. Philia races at once to help her dear friend—but the Pope isn’t sending her alone. Who is this mysterious sorcerer he has chosen to accompany her? And what do you mean, he’s been alive for over a thousand years?!",
     "cover": "/covers/the-too-perfect-saint-tossed-aside-by-vol-8-88f474.jpg",
@@ -7178,6 +7360,27 @@
     "cover": "/covers/let-this-grieving-soul-retire-vol-12-091b8b.jpg",
     "coverHash": "9074628819a546ab00bf8c517671e55c",
     "is_short_story": false
+  },
+  {
+    "date": "Mar 15",
+    "month": "March",
+    "year": 2027,
+    "title": "In Another World with Household Spells",
+    "link": "https://j-novel.club/series/in-another-world-with-household-spells#volume-7",
+    "volume": "7",
+    "publisher": "J-Novel Club",
+    "format": "🖥️",
+    "is_short_story": false,
+    "isbn": null,
+    "synopsis": "Patience’s second summer break is coming to an end, but she’s not showing any signs of slowing down! Thanks to all the hubbub caused by the survey team sent to investigate the Kazarian ruins—to say nothing of Master Geitz, the court magus—Patience hasn’t had any time to focus on her own projects. She’s got lots more to do before the fall term starts, including a plan to fly through the skies! Patience is determined to build a prototype hot-air balloon while in Northcourt. Unfortunately, the trials and tribulations of being a noble won’t let up for the young baronetess. Her high society debut is less than a year away, and the topic of marriage has become even more relevant following her achievements this summer. All Patience wants to do is spend time with her brothers and work on her projects—will she finally get some peace, or will this turbulence continue through the summer and into the fall term?",
+    "cover": "/covers/in-another-world-with-household-spells-vol-7-00a642.jpg",
+    "coverHash": "e4d798bc054224f80858bfab2dc1d635",
+    "vendors": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/s?k=In+Another+World+with+Household+Spells+volume+7+light+novel"
+      }
+    ]
   },
   {
     "date": "Mar 16",
@@ -7349,8 +7552,10 @@
       }
     ],
     "isbn": null,
-    "synopsis": "DIGITAL EXCLUSIVE!",
-    "is_short_story": false
+    "synopsis": "DIGITAL EXCLUSIVE!\n\nA FORCE TO BE RECKONED WITH\n\nThe capital city contains a magic school, but it’s really tucked away! Legendary magician Ains Silvetas teams up with Sophia, a knight from the Silver Snow Order, to seek out the hidden school–a goal that leads the pair deep into the capital’s slums. There, they bump into a mysterious guttersnipe who once possessed a powerful magical heirloom. Unfortunately, hoodlums have laid claim to that hand-me-down relic. The object sounds pretty powerful to Ains and Sophia. It’ll definitely be worth hunting down–however much hassle those hoodlums present!",
+    "is_short_story": false,
+    "cover": "/covers/the-one-eyed-one-armed-one-legged-sorcerer-vol-2-796a50.jpg",
+    "coverHash": "e5ccec42256bc82326b9355f522a9725"
   },
   {
     "date": "Mar 19",
@@ -7630,6 +7835,48 @@
     "date": "Mar 25",
     "month": "March",
     "year": 2027,
+    "title": "An Archdemon's Dilemma: How to Love Your Elf Bride",
+    "link": "https://j-novel.club/series/an-archdemon-s-dilemma-how-to-love-your-slave-elf-bride#volume-22",
+    "volume": "22",
+    "publisher": "J-Novel Club",
+    "format": "🖥️",
+    "is_short_story": false,
+    "isbn": null,
+    "synopsis": "The greatest and most repulsive Archdemon, Asmodeus, has been defeated. Now more powerful than ever, Eldest Marchosias launches an attack on Kianoides. Nephy and the others combine forces to fend off the threat while awaiting Zagan’s return.\nAs for the man in question, Zagan finds himself in a bit of a predicament—he’s stuck as an apparition on his bad friend’s hand. It seems the score must finally be settled between them before he can march off to the final battle with Marchosias.",
+    "cover": "/covers/an-archdemons-dilemma-how-to-love-vol-22-238c52.jpg",
+    "coverHash": "aadbe175131adb59d601f32a355f7444",
+    "vendors": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/s?k=An+Archdemon%27s+Dilemma%3A+How+to+Love+Your+Elf+Bride+volume+22+light+novel"
+      }
+    ]
+  },
+  {
+    "date": "Mar 25",
+    "month": "March",
+    "year": 2027,
+    "title": "In Another World With My Smartphone",
+    "link": "https://j-novel.club/series/in-another-world-with-my-smartphone#volume-32",
+    "volume": "32",
+    "publisher": "J-Novel Club",
+    "format": "🖥️",
+    "is_short_story": false,
+    "isbn": null,
+    "synopsis": "With the wicked devout defeated at long last, it’s time for a family trip to Earth! With this last opportunity to make memories with the children before they must return to the future, Touya and the girls are dedicated to making things go smoothly. But first, Touya has to find a way to avoid the grilling of a lifetime... The Mochizukis finally take a well-deserved break from all the chaos in this relaxing tale of onsens, Earth-exclusive food, and sightseeing! (At least, as relaxing as a trip with ten whole children can be!)",
+    "cover": "/covers/in-another-world-with-my-smartphone-vol-32-da16ce.jpg",
+    "coverHash": "d255123b42986f8d4fb5b1bd01ea7a67",
+    "vendors": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/s?k=In+Another+World+With+My+Smartphone+volume+32+light+novel"
+      }
+    ]
+  },
+  {
+    "date": "Mar 25",
+    "month": "March",
+    "year": 2027,
     "title": "Reluctant Space Commander: From Death Wish to Galactic Hero!",
     "link": "https://sevenseasentertainment.com/books/reluctant-space-commander-from-death-wish-to-galactic-hero-light-novel-vol-3-ebook/",
     "volume": "3",
@@ -7731,6 +7978,33 @@
     "is_short_story": false
   },
   {
+    "date": "Mar 30",
+    "month": "March",
+    "year": 2027,
+    "title": "The Eminence in Shadow",
+    "link": "https://yenpress.com/titles/9798855447224-the-eminence-in-shadow-vol-7-light-novel",
+    "volume": "7",
+    "publisher": "Yen Press",
+    "format": "🖥️📖",
+    "isbn": "9798855447224",
+    "synopsis": "A succession battle for the throne is underway in the elf country following the sudden and suspicious death of their king Anolion. Several competing factions nominate their greatest fighters to represent their candidates, and among them are some familiar faces: Beatrix the Sword Saint and even Shadow Garden’s own Alpha, who has assumed a masculine disguise. And she’s not the only one—Cid adopts a new shadowbroker role of the wise, mysterious teacher to a young elf girl who is desperate to stake her claim as the next elven monarch!",
+    "vendors": [
+      {
+        "name": "BookWalker",
+        "url": "https://bookwalker.com/volume/0DXVJE0KS29G/the-eminence-in-shadow-vol-7"
+      },
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/s?k=The+Eminence+in+Shadow+volume+7+light+novel"
+      },
+      {
+        "name": "Barnes & Noble",
+        "url": "https://www.barnesandnoble.com/s/9798855447224"
+      }
+    ],
+    "is_short_story": false
+  },
+  {
     "date": "Apr 02",
     "month": "April",
     "year": 2027,
@@ -7779,6 +8053,31 @@
     "cover": "/covers/im-running-for-crown-princess-but-vol-2-f5984f.jpg",
     "coverHash": "857ca158610e92134159159ab6d495fc",
     "is_short_story": false
+  },
+  {
+    "date": "Apr 09",
+    "month": "April",
+    "year": 2027,
+    "title": "The Side Character Who Thought He Was the Protagonist Mistook the Real Hero for a Side Character and Accidentally Won Everything",
+    "link": "https://hanashi.media/ebooks/the-side-character-who-thought-he-was-the-protagonist-vol-3",
+    "volume": "3",
+    "publisher": "Hanashi Media",
+    "format": "🖥️",
+    "is_short_story": false,
+    "isbn": "9798953136211",
+    "synopsis": "Fey still hasn’t realized that he has been reincarnated as a stepping-stone character, and he keeps acting like the protagonist.\n\nHis next mission is supposed to be hunting down a White Wolf. But when he heads toward the sound of an explosion, he finds his client dead at the feet of a smiling woman.\n\n“Ah, there’s nothing quite like combat♪”\n\nEven the “real protagonist” is overwhelmed by the relentless onslaught of this battle maniac, who loves fighting more than her three daily meals. Yet the stepping-stone character stands up without a trace of fear.\n\nUnable to parry all her lightning-fast slashes, he takes a blade through the abdomen. But he keeps swinging his sword without a care. “This isn’t enough to break me. If anything, having a hole through my stomach cuts down on air resistance and makes it easier to move!”\n\nFor some reason, that wins her over…?\n\n“I only have eyes for you♪”\n\nThe third installment of a heroic saga starring a man whose delusions know no bounds!",
+    "cover": "/covers/the-side-character-who-thought-he-vol-3-5e0168.jpg",
+    "coverHash": "6c0415c62e5dadaa4d74f418b11534b9",
+    "vendors": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/s?k=The+Side+Character+Who+Thought+He+Was+the+Protagonist+Mistook+the+Real+Hero+for+a+Side+Character+and+Accidentally+Won+Everything+volume+3+light+novel"
+      },
+      {
+        "name": "Apple Books",
+        "url": "https://books.apple.com/us/book/isbn9798953136211"
+      }
+    ]
   },
   {
     "date": "Apr 09",
@@ -8265,7 +8564,7 @@
     "isbn": "9798855443752",
     "synopsis": "So, there I am on my death bed when a literal devil comes to make a deal with me. I get a second shot at life, and in exchange, I'm on the hook for designing the most enticing dungeon her world has ever seen. Pretty sweet deal, if you ask me. Let’s see, how do we get people to explore the dungeon? How about if we offer hot springs capable of rejuvenating skin, reversing the effects of aging, and granting you crazy strength? Whoops… Looks like our baths are too popular and are causing some geopolitical strife. Well, it’s just another day in the life of a dungeon master!",
     "cover": "/covers/dungeon-master-creating-a-hot-spring-vol-1-779ea2.jpg",
-    "coverHash": "6c9819a0b25890dc2a1dd657b5c98be4",
+    "coverHash": "1f2d79a1cfc71f8da80f08a949c1845c",
     "vendors": [
       {
         "name": "Amazon",
@@ -8323,7 +8622,7 @@
     "isbn": "9798855444773",
     "synopsis": "Kunon's latest magic tool is the talk of the town back in Hughlia, and the government has dispatched Zeonly to secure exclusive rights to it. But when the eccentric student-teacher pair reunites, they quickly blow off official business and start investigating Kunon's Glass Eye. Zeonly hasn't come alone, either—he's brought Mirika, Kunon's fiancée, who he hasn't seen in over a year. Between nighttime excursions and long-awaited dates, Kunon has barely a moment to spare. But soon it's time to begin learning about biomancy in preparation for his joint experiment with Shilto. What new wonders will Kunon discover when he tries his hand at this mysterious, forbidden art?",
     "cover": "/covers/kunon-the-sorcerer-can-see-vol-7-9bbd61.jpg",
-    "coverHash": "5a59c69be04a70f15bf57817195ee75e",
+    "coverHash": "433a7a5aa72778c425231a93c31b97ed",
     "vendors": [
       {
         "name": "Amazon",
@@ -8466,9 +8765,9 @@
     "publisher": "One Peace Books",
     "format": "🖥️",
     "isbn": "9781642736755",
-    "synopsis": null,
+    "synopsis": "A threat to humanity since time immemorial: progenitor vampires join the fight. Both sides wield the power of the Demon King. A legendary battle is underway! Vandal continues his rule as Eclipse King of Talosheim. In the meantime, he visits a pioneer village and unknowingly thwarts the plot of a ducal house, becoming a savior to the people living there. After that, Vandal faces off against Kanata Kaito, who Rodocolte, God of Reincarnation, resurrects from Earth and sends to kill Vandal. Vandal succeeds in crushing his would-be assassin’s soul, preventing Kanata from ever being reincarnated again. Now, seeking to further strengthen Talosheim with a new immigration policy, Vandal and his allies head for a frightening destination: the slave mine.",
     "cover": "/covers/the-death-mage-vol-7-f393c1.jpg",
-    "coverHash": "f1645f8fd9626efb564c3f8bbaff5e3a",
+    "coverHash": "70fbdce6a5049d0e9811c9b191a91903",
     "vendors": [
       {
         "name": "Amazon",
@@ -8572,24 +8871,24 @@
     "date": "Apr 13",
     "month": "April",
     "year": 2027,
-    "title": "The Most Notorious “Talker” Runs the World's Greatest Clan",
+    "title": "The Most Notorious \"Talker\" Runs the World's Greatest Clan",
     "link": "https://sevenseasentertainment.com/books/the-most-notorious-talker-runs-the-worlds-greatest-clan-light-novel-vol-5-ebook/",
     "volume": "5",
     "publisher": "Seven Seas Entertainment",
     "format": "🖥️📖",
+    "is_short_story": false,
     "isbn": "9798902095262",
     "synopsis": "DIGITAL EXCLUSIVE!",
     "vendors": [
       {
         "name": "Amazon",
-        "url": "https://www.amazon.com/s?k=The+Most+Notorious+%E2%80%9CTalker%E2%80%9D+Runs+the+World%27s+Greatest+Clan+volume+5+light+novel"
+        "url": "https://www.amazon.com/s?k=The+Most+Notorious+%22Talker%22+Runs+the+World%27s+Greatest+Clan+volume+5+light+novel"
       },
       {
-        "name": "BookWalker",
-        "url": "https://bookwalker.com/series/1T5YKF4AWND0/the-most-notorious-talker-runs-the-worlds-greatest-clan"
+        "name": "Apple Books",
+        "url": "https://books.apple.com/us/book/isbn9798902095262"
       }
-    ],
-    "is_short_story": false
+    ]
   },
   {
     "date": "Apr 13",
@@ -8771,9 +9070,9 @@
     "publisher": "One Peace Books",
     "format": "🖥️",
     "isbn": "9781642736731",
-    "synopsis": null,
+    "synopsis": "Usato and his friends make their way towards Mialark to deliver another letter. Once delivered, it’ll be the end of a long journey, and Usato will finally be able to visit the Beastlands to help Amako’s mother. As is always the case for our intrepid healer, however, it’s not going to be quite so simple. Blocking their way to Mialark is Kalon, a man who wields the power of a dragon. Usato and his friends manage to shake him off, but they arrive in Mialark to find it almost entirely empty—only Queen Norn, who is addicted to potions due to the state of her nation, and Leona, a knight who has earned the title of Hero are left. After Usato hears their story, he learns that he cannot head to the Beastlands until he stops Kalon’s rampage and so decides to obtain new Skills and Weapons. The long-awaited 7th volume of the comedy and battle series begins!",
     "cover": "/covers/the-wrong-way-to-use-healing-vol-7-fbaa65.jpg",
-    "coverHash": "ddde5369a5e9bf1a48b27a9f462b8c28",
+    "coverHash": "0ca03b8d10447ee5f945215afeb37d32",
     "vendors": [
       {
         "name": "Amazon",
@@ -9316,7 +9615,7 @@
     ],
     "is_short_story": false,
     "cover": "/covers/cause-im-freedom-vol-2-2f4a2c.jpg",
-    "coverHash": "02b2bdcc5dabaa0fc83a51bb4d034ba9"
+    "coverHash": "c284d17a7000aa8aaae247beb04e7b58"
   },
   {
     "date": "May 11",
@@ -9603,6 +9902,27 @@
     "is_short_story": false
   },
   {
+    "date": "May 11",
+    "month": "May",
+    "year": 2027,
+    "title": "When You Died in August",
+    "link": "https://yenpress.com/titles/9798855440164-when-you-died-in-august",
+    "volume": "1",
+    "publisher": "Yen Press",
+    "format": "🖥️📖",
+    "is_short_story": false,
+    "isbn": "9798855440164",
+    "synopsis": "Natsuki Arimori died in August, and she left behind a few loose ends. When grieving boyfriend Hajime Haruki tries to pick up the pieces, he realizes he may not have known his girlfriend as well as he thought he did. In fact, she may have been hiding her true identity throughout their entire relationship! Hajime chases lead after lead, doing anything he can to find answers. But just what will he discover along the way…?",
+    "cover": "/covers/when-you-died-in-august-vol-1-db756f.jpg",
+    "coverHash": "0303014eff3c617c4e83ad8ff85475e0",
+    "vendors": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/s?k=When+You+Died+in+August+volume+1+light+novel"
+      }
+    ]
+  },
+  {
     "date": "May 13",
     "month": "May",
     "year": 2027,
@@ -9706,6 +10026,31 @@
       {
         "name": "Barnes & Noble",
         "url": "https://www.barnesandnoble.com/s/9798897656202"
+      }
+    ],
+    "is_short_story": false
+  },
+  {
+    "date": "May 18",
+    "month": "May",
+    "year": 2027,
+    "title": "Reincarnated in a Mafia Dating Sim",
+    "link": "https://tokyopop.com/products/9781427888006_reincarnated-in-a-mafia-dating-sim-volume-1-light-novel",
+    "volume": "1",
+    "publisher": "TOKYOPOP",
+    "format": "📖",
+    "isbn": "9781427888006",
+    "synopsis": "Francesca once lived the life of a granddaughter of the local yakuza boss...but when she is reincarnated into the body of the main character of a mafia dating sim, Francesca, her goal in life becomes a simple one. \"I want friends!\" But to live the life of a normal high school girl is not going to be an easy one...especially when she's part of one of the five major mafia families, and she's even betrothed to the big bad villain of the game! Just as things seem to to turn bleaker and bleaker for poor Francesca, her fiance and villain of the game, Leonardo, proposes a suggestion... \"Why don't I be your friend?\" Francesca can't be any happier! Now she just needs to use her quick wit and guts to avoid the dreaded dead end!",
+    "cover": "/covers/reincarnated-in-a-mafia-dating-sim-vol-1-31ef6e.jpg",
+    "coverHash": "97b926e173ce4ac258049ada7e127591",
+    "vendors": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/s?k=Reincarnated+in+a+Mafia+Dating+Sim+volume+1+light+novel"
+      },
+      {
+        "name": "Barnes & Noble",
+        "url": "https://www.barnesandnoble.com/s/9781427888006"
       }
     ],
     "is_short_story": false
@@ -10087,6 +10432,27 @@
       }
     ],
     "is_short_story": false
+  },
+  {
+    "date": "Jun 02",
+    "month": "June",
+    "year": 2027,
+    "title": "The Villainess Speaks Not",
+    "link": "https://j-novel.club/series/the-villainess-speaks-not#volume-4",
+    "volume": "4",
+    "publisher": "J-Novel Club",
+    "format": "🖥️",
+    "is_short_story": false,
+    "isbn": null,
+    "synopsis": "The deaths of two Slivegrandian dukes—one of them the premier—plunge the country’s politics into chaos. The archduke’s faction seizes the opportunity to expand its ranks and strengthen its influence, its members eager to line their pockets at the kingdom’s expense. For the sake of Slivegrandia’s future, Liliana finally resolves to abandon the pretense of being mute. Yet even in her father’s absence, his schemes continue to unfold behind the scenes, and she struggles to uncover even the slightest clue to his intentions.\nMeanwhile, the neighboring empire is plotting to invade Slivegrandia, and some of the imperials seem particularly interested in Gildo’s kinsmen. When he and his fellow children of Alvaldi face a formidable foe in the Kenneth marquessate, what secrets of his tribe will come to light?",
+    "cover": "/covers/the-villainess-speaks-not-vol-4-9d4c7f.jpg",
+    "coverHash": "a1731d03ec9ccd7d0c3171d9214c21a9",
+    "vendors": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/s?k=The+Villainess+Speaks+Not+volume+4+light+novel"
+      }
+    ]
   },
   {
     "date": "Jun 03",
