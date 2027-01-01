@@ -1,14 +1,33 @@
 #!/bin/bash
-set -e
+set -euo pipefail
 
-# 1. Parse README
-python3 scripts/parse_readme.py
+CURRENT_GROUP=""
 
-# 2. Add ISBNs
+start_group() {
+  end_group
+  CURRENT_GROUP="$1"
+  echo "::group::${CURRENT_GROUP}"
+}
+
+end_group() {
+  if [ -n "$CURRENT_GROUP" ]; then
+    echo "::endgroup::"
+    CURRENT_GROUP=""
+  fi
+}
+
+trap end_group EXIT
+
+start_group "1. Parse README"
+python3 -u scripts/parse_readme.py
+
+start_group "2. Add ISBNs"
 xvfb-run -a python3 -u scripts/add_isbns.py
 
-# 4. Fetch covers (with Xvfb)
+start_group "3. Fetch covers"
 xvfb-run -a python3 -u scripts/fetch_covers.py
 
-# 5. Add vendor links
-python3 scripts/add_vendors.py
+start_group "4. Add vendor links"
+python3 -u scripts/add_vendors.py
+
+end_group
