@@ -4,7 +4,7 @@
 
 An Astro-powered website that aggregates and displays upcoming English light novel releases. Data is automatically fetched on a schedule (every Monday and the 1st of the month) from [lnrelease.github.io](https://github.com/LNRelease/lnrelease.github.io), parsed into structured JSON via a containerized Python/FlareSolverr pipeline, and rendered as a searchable grid with covers and publisher links.
 
-This is a personal, open-source hobby project built for convenience and discoverability.
+Built as a personal hobby project to pair text-only release calendars with book covers, making upcoming releases easier to scan at a glance.
 
 ## Project Structure
 ```
